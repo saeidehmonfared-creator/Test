@@ -1,0 +1,6 @@
+# Read by the openapi-generator runs that write the contract artifacts into this folder
+# (server-side emission and the backend `contract-regen` maven profile). Gitignore syntax.
+#
+# The generator's root index.ts shares its supporting-file name with the per-program types
+# barrel (types/<namePart>/index.ts), so it cannot be switched off alone: drop it here.
+/index.ts

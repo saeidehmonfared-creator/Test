@@ -1,0 +1,136 @@
+{{!
+  Deterministic controller test, generated from the program's OpenAPI contract.
+  DO NOT EDIT MANUALLY - change the contract and regenerate.
+
+  Registered as a user-defined API template (folder = the controller package under src/test/java,
+  destination filename = `ControllerTest.java`). Controllers are thin HTTP wrappers, so tests verify
+  HTTP behavior only: the contract's success status, forwarding to the {Tag}Service business
+  interface, 5xx when the service throws, and 400 for parameters that violate a contract constraint
+  (numeric `minimum`, string `maxLength`) - the skeleton's GlobalExceptionHandler maps those
+  validation failures to 400. No business assertions. Operations with a request body are not
+  covered here (a minimal *valid* body cannot be derived mechanically in the template).
+}}package {{package}};
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.math.BigDecimal;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.util.LinkedMultiValueMap;
+
+import {{servicePackage}}.{{#operations}}{{classname}}{{/operations}}Service;
+
+/**
+ * HTTP-behavior tests for {{#operations}}{{classname}}{{/operations}}Controller, generated from the OpenAPI contract.
+ * Do not edit manually - routes, parameters, constraints and status codes come from the contract.
+ */
+@WebMvcTest({{#operations}}{{classname}}{{/operations}}Controller.class)
+@AutoConfigureMockMvc(addFilters = false)
+class {{#operations}}{{classname}}{{/operations}}ControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockitoBean
+    private {{#operations}}{{classname}}{{/operations}}Service service;
+
+    @BeforeEach
+    void resetMocks() {
+        Mockito.reset(service);
+    }
+
+    /** A value just below a contract {@code minimum}, as the client would send it. */
+    private static String belowMinimum(String minimum) {
+        return new BigDecimal(minimum).subtract(BigDecimal.ONE).toPlainString();
+    }
+{{#operations}}{{#operation}}{{^bodyParam}}
+    @Test
+    @DisplayName("{{httpMethod}} {{{path}}} -> {{#responses}}{{#is2xx}}{{code}}{{/is2xx}}{{/responses}} and forwards to {{operationId}}")
+    void {{operationId}}_happyPath() throws Exception {
+        mockMvc.perform({{#lambda.lowercase}}{{httpMethod}}{{/lambda.lowercase}}("{{basePathWithoutHost}}{{{path}}}"{{#pathParams}}, "1"{{/pathParams}}){{#queryParams}}{{#required}}
+                        .param("{{baseName}}", "1"){{/required}}{{/queryParams}})
+                .andExpect(status().is({{#responses}}{{#is2xx}}{{code}}{{/is2xx}}{{/responses}}));
+
+        Mockito.verify(service).{{operationId}}({{#allParams}}any(){{^-last}}, {{/-last}}{{/allParams}});
+    }
+{{#queryParams}}{{#required}}
+    @Test
+    @DisplayName("{{httpMethod}} {{{path}}} without required '{{baseName}}' -> 400")
+    void {{operationId}}_missing{{paramName}}_returnsBadRequest() throws Exception {
+        mockMvc.perform({{#lambda.lowercase}}{{httpMethod}}{{/lambda.lowercase}}("{{basePathWithoutHost}}{{{path}}}"{{#pathParams}}, "1"{{/pathParams}}))
+                .andExpect(status().isBadRequest());
+    }
+{{/required}}{{/queryParams}}{{#queryParams}}{{#minimum}}
+    @Test
+    @DisplayName("{{httpMethod}} {{{path}}} with '{{baseName}}' below its minimum ({{minimum}}) -> 400")
+    void {{operationId}}_{{paramName}}BelowMinimum_returnsBadRequest() throws Exception {
+        LinkedMultiValueMap<String, String> params = new LinkedMultiValueMap<>();{{#queryParams}}{{#required}}
+        params.set("{{baseName}}", "1");{{/required}}{{/queryParams}}
+        params.set("{{baseName}}", belowMinimum("{{minimum}}"));
+
+        mockMvc.perform({{#lambda.lowercase}}{{httpMethod}}{{/lambda.lowercase}}("{{basePathWithoutHost}}{{{path}}}"{{#pathParams}}, "1"{{/pathParams}}).params(params))
+                .andExpect(status().isBadRequest());
+
+        Mockito.verify(service, Mockito.never()).{{operationId}}({{#allParams}}any(){{^-last}}, {{/-last}}{{/allParams}});
+    }
+{{/minimum}}{{#isString}}{{#maxLength}}
+    @Test
+    @DisplayName("{{httpMethod}} {{{path}}} with '{{baseName}}' longer than {{maxLength}} -> 400")
+    void {{operationId}}_{{paramName}}TooLong_returnsBadRequest() throws Exception {
+        LinkedMultiValueMap<String, String> params = new LinkedMultiValueMap<>();{{#queryParams}}{{#required}}
+        params.set("{{baseName}}", "1");{{/required}}{{/queryParams}}
+        params.set("{{baseName}}", "x".repeat({{maxLength}} + 1));
+
+        mockMvc.perform({{#lambda.lowercase}}{{httpMethod}}{{/lambda.lowercase}}("{{basePathWithoutHost}}{{{path}}}"{{#pathParams}}, "1"{{/pathParams}}).params(params))
+                .andExpect(status().isBadRequest());
+
+        Mockito.verify(service, Mockito.never()).{{operationId}}({{#allParams}}any(){{^-last}}, {{/-last}}{{/allParams}});
+    }
+{{/maxLength}}{{/isString}}{{/queryParams}}{{#pathParams}}{{#minimum}}{{^pathParams.1}}
+    @Test
+    @DisplayName("{{httpMethod}} {{{path}}} with '{{baseName}}' below its minimum ({{minimum}}) -> 400")
+    void {{operationId}}_{{paramName}}BelowMinimum_returnsBadRequest() throws Exception {
+        LinkedMultiValueMap<String, String> params = new LinkedMultiValueMap<>();{{#queryParams}}{{#required}}
+        params.set("{{baseName}}", "1");{{/required}}{{/queryParams}}
+
+        mockMvc.perform({{#lambda.lowercase}}{{httpMethod}}{{/lambda.lowercase}}("{{basePathWithoutHost}}{{{path}}}", belowMinimum("{{minimum}}")).params(params))
+                .andExpect(status().isBadRequest());
+
+        Mockito.verify(service, Mockito.never()).{{operationId}}({{#allParams}}any(){{^-last}}, {{/-last}}{{/allParams}});
+    }
+{{/pathParams.1}}{{/minimum}}{{#isString}}{{#maxLength}}{{^pathParams.1}}
+    @Test
+    @DisplayName("{{httpMethod}} {{{path}}} with '{{baseName}}' longer than {{maxLength}} -> 400")
+    void {{operationId}}_{{paramName}}TooLong_returnsBadRequest() throws Exception {
+        LinkedMultiValueMap<String, String> params = new LinkedMultiValueMap<>();{{#queryParams}}{{#required}}
+        params.set("{{baseName}}", "1");{{/required}}{{/queryParams}}
+
+        mockMvc.perform({{#lambda.lowercase}}{{httpMethod}}{{/lambda.lowercase}}("{{basePathWithoutHost}}{{{path}}}", "x".repeat({{maxLength}} + 1)).params(params))
+                .andExpect(status().isBadRequest());
+
+        Mockito.verify(service, Mockito.never()).{{operationId}}({{#allParams}}any(){{^-last}}, {{/-last}}{{/allParams}});
+    }
+{{/pathParams.1}}{{/maxLength}}{{/isString}}{{/pathParams}}
+    @Test
+    @DisplayName("{{httpMethod}} {{{path}}} -> 5xx when the service throws")
+    void {{operationId}}_serviceError_returnsServerError() throws Exception {
+        {{#isVoid}}Mockito.doThrow(new RuntimeException("Unexpected error"))
+                .when(service)
+                .{{operationId}}({{#allParams}}any(){{^-last}}, {{/-last}}{{/allParams}});{{/isVoid}}{{^isVoid}}Mockito.when(service.{{operationId}}({{#allParams}}any(){{^-last}}, {{/-last}}{{/allParams}}))
+                .thenThrow(new RuntimeException("Unexpected error"));{{/isVoid}}
+
+        mockMvc.perform({{#lambda.lowercase}}{{httpMethod}}{{/lambda.lowercase}}("{{basePathWithoutHost}}{{{path}}}"{{#pathParams}}, "1"{{/pathParams}}){{#queryParams}}{{#required}}
+                        .param("{{baseName}}", "1"){{/required}}{{/queryParams}})
+                .andExpect(status().is5xxServerError());
+    }
+{{/bodyParam}}{{/operation}}{{/operations}}}

@@ -1,0 +1,89 @@
+@import "tailwindcss" reference;
+
+/* MenuEntry Component Styles */
+.menu_entry {
+  @apply border-none rounded-lg cursor-pointer;
+  /* TODO: No direct Tailwind equivalent - Review needed */
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.menu_entry_enabled:hover {
+  /* TODO: No direct Tailwind equivalent - Review needed */
+  background-color: #eaeaea;
+}
+
+.menu_entry_enabled:focus {
+  @apply outline-none;
+  @apply ring-2 ring-blue-500 ring-offset-2 ring-offset-white
+}
+
+.menu_entry_disabled {
+  @apply opacity-50 cursor-not-allowed bg-gray-100;
+}
+
+.menu_entry_content {
+  @apply p-4 flex items-center gap-3;
+}
+
+.menu_entry_icon {
+  @apply flex-shrink-0;
+}
+
+.menu_entry_text {
+  @apply flex-1 min-w-0;
+}
+
+.menu_entry_text>* {
+  @apply m-0;
+}
+
+.menu_entry_title {
+  @apply text-lg font-semibold text-gray-900 mb-1;
+}
+
+.menu_entry_description {
+  @apply text-gray-600 text-sm;
+}
+
+/* Interactive States */
+.menu_entry_enabled:hover .menu_entry_title {
+  @apply text-blue-600;
+}
+
+.menu_entry_enabled:hover .menu_entry_icon {
+  @apply text-blue-500;
+}
+
+.menu_entry_enabled:focus .menu_entry_title {
+  @apply text-blue-600;
+}
+
+.menu_entry_enabled:focus .menu_entry_icon {
+  @apply text-blue-500;
+}
+
+/* Accessibility */
+.menu_entry[aria-disabled="true"] {
+  @apply select-none;
+}
+
+.menu_entry:focus {
+  @apply outline-none;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .menu_entry_content {
+    @apply p-3 gap-2;
+  }
+
+  .menu_entry_title {
+    @apply text-base leading-6;
+  }
+
+  .menu_entry_description {
+    @apply text-xs leading-4;
+  }
+}

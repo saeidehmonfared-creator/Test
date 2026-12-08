@@ -1,0 +1,40 @@
+{{#withSeparateModelsAndApi}}
+/* tslint:disable */
+/* eslint-disable */
+{{>licenseInfo}}
+
+import { apiService } from '../apiService';
+{{#imports.0}}
+// @ts-ignore
+import type { {{#imports}}{{classname}}{{^-last}}, {{/-last}}{{/imports}} } from '{{typesImportPath}}';
+{{/imports.0}}
+{{/withSeparateModelsAndApi}}
+{{#operations}}
+/**
+ * {{classname}} service, generated from the program's OpenAPI contract.
+ * All calls go through the shared apiService (auth + global error handling) —
+ * do not add try/catch or custom error handling here.
+ */
+export const {{#lambda.camelcase}}{{classname}}{{/lambda.camelcase}}Service = {
+{{#operation}}
+    /**
+     * {{&summary}}{{#notes}}
+     * {{&notes}}{{/notes}}
+{{#allParams}}
+     * @param {{paramName}} {{&description}}
+{{/allParams}}
+     * @returns Promise<{{#returnType}}{{{returnType}}}{{/returnType}}{{^returnType}}void{{/returnType}}>
+     */
+    {{nickname}}: ({{#allParams}}{{paramName}}{{^required}}?{{/required}}: {{{dataType}}}{{^-last}}, {{/-last}}{{/allParams}}): Promise<{{#returnType}}{{{returnType}}}{{/returnType}}{{^returnType}}void{{/returnType}}> => {
+        const url = `{{{basePathWithoutHost}}}{{{path}}}`{{#pathParams}}
+            .replace(`{${"{{baseName}}"}}`, encodeURIComponent(String({{paramName}}))){{/pathParams}};
+{{#hasQueryParams}}
+        const params = { {{#queryParams}}'{{baseName}}': {{paramName}}{{^-last}}, {{/-last}}{{/queryParams}} };
+{{/hasQueryParams}}
+        return apiService
+            .{{#lambda.lowercase}}{{httpMethod}}{{/lambda.lowercase}}<{{#returnType}}{{{returnType}}}{{/returnType}}{{^returnType}}void{{/returnType}}>(url{{#isBodyAllowed}}, {{#bodyParam}}{{paramName}}{{/bodyParam}}{{^bodyParam}}undefined{{/bodyParam}}{{/isBodyAllowed}}{{#hasQueryParams}}, { params }{{/hasQueryParams}})
+            .then(response => response.data);
+    },
+{{/operation}}
+};
+{{/operations}}

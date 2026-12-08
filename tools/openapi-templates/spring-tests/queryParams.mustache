@@ -1,0 +1,3 @@
+{{! Compact override of JavaSpring/queryParams.mustache: binding + bean validation only (no
+    @Parameter, no @Valid on scalars, no @Nullable). }}
+{{#isQueryParam}}{{#useBeanValidation}}{{>beanValidationQueryParams}}{{/useBeanValidation}}{{^isModel}}@RequestParam(value = {{#isMap}}""{{/isMap}}{{^isMap}}"{{baseName}}"{{/isMap}}, required = {{#required}}true{{/required}}{{^required}}false{{/required}}{{#defaultValue}}, defaultValue = "{{{.}}}"{{/defaultValue}}){{/isModel}}{{>dateTimeParam}} {{{dataType}}} {{paramName}}{{/isQueryParam}}

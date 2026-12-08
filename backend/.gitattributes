@@ -1,0 +1,6 @@
+# Normalize line endings to LF in repository
+* text=auto eol=lf
+
+# Exceptions
+/mvnw text eol=lf
+*.cmd text eol=crlf

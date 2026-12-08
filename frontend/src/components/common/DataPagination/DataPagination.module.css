@@ -1,0 +1,89 @@
+@import "tailwindcss" reference;
+
+.container {
+    @apply flex justify-between gap-3;
+}
+
+.pagination_btn {
+    @apply px-3 py-2 text-sm text-gray-500 border-none bg-transparent;
+}
+
+.pagination_btn:disabled {
+    @apply opacity-50 cursor-not-allowed;
+}
+
+.pagination_btn_active {
+    @apply bg-blue-600 text-white rounded-md;
+}
+
+.pagination_no_records {
+    @apply text-sm leading-5 text-gray-500;
+}
+
+.pagination_info {
+    @apply flex flex-col gap-1 text-sm leading-5 text-gray-600;
+}
+
+.pagination_page_size {
+    @apply flex items-center justify-end gap-2 text-sm leading-5;
+}
+
+.pagination_page_size>label {
+    @apply text-gray-700 whitespace-nowrap;
+}
+
+.pagination_page_size select {
+    @apply border border-gray-300 rounded-md px-2 py-1;
+    @apply text-sm leading-5 bg-white w-auto min-w-[60px];
+}
+
+.pagination_page_size select:focus {
+    @apply outline-none;
+    @apply shadow-md shadow-[color:#3B82F6];
+}
+
+.pagination_buttons {
+    @apply flex items-center gap-1;
+}
+
+@media (max-width: 1150px) {
+    .pagination_buttons {
+        @apply order-1;
+    }
+
+    .pagination_page_size {
+        @apply order-2;
+    }
+
+    .pagination_info {
+        @apply order-3;
+    }
+
+    .container {
+        @apply flex-col items-center;
+    }
+
+    .pagination_buttons,
+    .pagination_controls,
+    .pagination_info {
+        @apply w-full justify-center;
+    }
+
+    .pagination_info {
+        @apply text-center;
+    }
+}
+
+.pagination_page_numbers {
+    @apply flex gap-1;
+}
+
+.pagination_icon {
+    @apply h-4 w-4;
+}
+
+/* Keep pagination buttons centered*/
+.pagination_info,
+.pagination_page_size {
+    @apply flex-grow basis-0;
+}

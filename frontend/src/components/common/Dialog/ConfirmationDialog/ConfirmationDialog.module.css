@@ -1,0 +1,133 @@
+@import "tailwindcss" reference;
+
+/* ConfirmationDialog Component Styles */
+
+/* Icon variants */
+.icon_warning {
+    @apply text-yellow-500;
+}
+
+.icon_danger {
+    @apply text-red-500;
+}
+
+.icon_info {
+    @apply text-blue-500;
+}
+
+.confirmation_dialog_icon {
+    @apply h-6 w-6 flex-shrink-0 relative -top-0.5;
+}
+
+.confirmation_dialog_header {
+    @apply flex items-center gap-3 m-0;
+}
+
+.confirmation_dialog_header>button {
+    @apply ml-auto flex-shrink-0;
+}
+
+.confirmation_dialog_content {
+    @apply flex flex-col gap-4;
+}
+
+.confirmation_dialog_message {
+    @apply p-4 border rounded-md;
+}
+
+.confirmation_dialog_message_text {
+    @apply text-sm leading-5;
+}
+
+/* Message variants */
+.message_warning {
+    @apply bg-yellow-50 border-yellow-300 text-yellow-900;
+}
+
+.message_danger {
+    @apply bg-red-50 border-red-200 text-red-900;
+}
+
+.message_info {
+    @apply bg-blue-50 border-blue-200 text-blue-900;
+}
+
+/* Confirm button variants */
+.confirm_btn_warning {
+    @apply bg-yellow-600 text-white;
+}
+
+.confirm_btn_warning:hover {
+    @apply bg-yellow-700;
+}
+
+.confirm_btn_warning:focus {
+    @apply ring-[3px] ring-yellow-500/50
+}
+
+.confirm_btn_danger {
+    @apply bg-red-600 text-white;
+}
+
+.confirm_btn_danger:hover {
+    @apply bg-red-700;
+}
+
+.confirm_btn_danger:focus {
+    @apply ring-[3px] ring-red-500/50
+}
+
+.confirm_btn_info {
+    @apply bg-blue-600 text-white;
+}
+
+.confirm_btn_info:hover {
+    @apply bg-blue-700;
+}
+
+.confirm_btn_info:focus {
+    @apply ring-[3px] ring-blue-500/10;
+}
+
+.confirmation_dialog_actions {
+    @apply flex flex-wrap justify-end gap-2 pt-4 border-t border-gray-200;
+}
+
+.confirmation_dialog_actions>* {
+    @apply flex-1 min-w-max;
+}
+
+.confirmation_dialog_cancel-btn {
+    @apply px-4 py-2 bg-gray-100 text-gray-700 rounded-md;
+    @apply transition-colors duration-150;
+}
+
+.confirmation_dialog_cancel-btn:hover {
+    @apply bg-gray-200;
+}
+
+.confirmation_dialog_cancel-btn:focus {
+    @apply outline-none;
+    @apply ring-2 ring-gray-500
+}
+
+.confirmation_dialog_confirm-btn {
+    @apply px-4 py-2 rounded-md transition-colors duration-150;
+}
+
+.confirmation_dialog_confirm-btn:focus {
+    @apply outline-none;
+}
+
+.confirmation_dialog_confirm-btn:disabled {
+    @apply opacity-50 cursor-not-allowed;
+}
+
+/* Loading and empty states */
+.confirmation_dialog_loading {
+    @apply flex items-center justify-center p-8;
+}
+
+.confirmation_dialog_empty {
+    @apply text-center p-8 text-gray-500;
+}

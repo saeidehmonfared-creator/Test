@@ -1,0 +1,33 @@
+# User-defined template mapping for the contract-regen maven profile (regen-backend execution).
+# Mirrors JavaContractEmitter.USER_DEFINED_TEMPLATES / userDefinedTemplates on the server - keep the
+# two in sync (ContractRegenVersionParityTest pins the template files, destination filenames and the
+# additional properties together).
+#
+# This file is a template: the profile filters it into backend/target/contract-regen/ first, because
+# the generator does not interpolate its configuration file and the output folders depend on the
+# program being regenerated (-DnamePart); the base package path is fixed at workspace generation.
+# Placeholders use the @...@ delimiter: the Spring Boot parent configures maven resource filtering
+# with that delimiter only (so ${...} in application files is left alone).
+#
+# - api.mustache: the generator's mandatory interface slot, re-targeted to the service package with
+#   the Service.java suffix -> {Tag}Service.java (so no bare {Tag}.java is ever written)
+# - controller.mustache: {Tag}Controller.java in the controller package (a user-defined template
+#   rather than the stock apiController.mustache slot, which the generator never overwrites in place)
+# - controller_test.mustache: {Tag}ControllerTest.java in the controller package of the test tree
+files:
+  api.mustache:
+    templateType: API
+    folder: src/main/java/@contract.regen.package.path@/service/@namePart@
+    destinationFilename: Service.java
+  controller.mustache:
+    templateType: API
+    folder: src/main/java/@contract.regen.package.path@/controller/@namePart@
+    destinationFilename: Controller.java
+  controller_test.mustache:
+    templateType: API
+    folder: src/test/java/@contract.regen.package.path@/controller/@namePart@
+    destinationFilename: ControllerTest.java
+additionalProperties:
+  # Empty Api class-name suffix: {Tag}Controller / {Tag}Service, not {Tag}ApiController. Only
+  # honored here - the maven plugin's own <apiNameSuffix> element ignores an empty value.
+  apiNameSuffix: ""

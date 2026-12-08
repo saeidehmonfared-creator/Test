@@ -1,0 +1,29 @@
+@import "tailwindcss" reference;
+
+.input_wrapper {
+  @apply flex flex-col mt-1.5;
+}
+
+.input_label {
+  @apply text-sm font-medium;
+}
+
+.input_container {
+  @apply flex items-center gap-1.5;
+}
+
+.input_container>*:first-child {
+  @apply flex-1 min-w-0;
+}
+
+.input_description {
+  @apply mt-1 text-sm text-gray-500;
+}
+
+.required_asterisk {
+  @apply ml-1 text-red-500;
+}
+
+.error_message {
+  @apply mt-1 text-sm text-red-600;
+}

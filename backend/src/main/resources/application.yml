@@ -1,0 +1,49 @@
+server:
+  port: 8028
+spring:
+  application:
+    name: W1_QUIZ
+## Specifies hostname/ip-address of IBMi to authenticate the user - via IBMi user profile
+# This should be same as the host on which db exists, so that authentication and connection happens to the same host.
+# Uses environment variable APP_IBMI_HOST if set, otherwise defaults to .
+application:
+  datasource:
+    default-connection:
+      db-host: ${APP_IBMI_HOST:}
+      driver-class-name: com.ibm.as400.access.AS400JDBCDriver
+      type: com.zaxxer.hikari.HikariDataSource
+      extra-libs: QTEMP
+      # Empty defaults are intentional: they let the JpaConfig credential guard
+      # produce a helpful message when the env vars are unset.
+      username: ${APP_IBMI_USERNAME:}
+      password: ${APP_IBMI_PASSWORD:}
+  hibernate:
+    hbm2ddl:
+      auto: none
+    # Set to false by default to reduce log noise. Enable via environment variable if needed:
+    # SHOW_SQL=true
+    show-sql: ${SHOW_SQL:false}
+    format-sql: true
+    # Do not open a DB connection at startup: declare the database instead of reading it from JDBC metadata.
+    # 7.3 gives the same dialect behaviour as metadata resolution on any IBM i release >= 7.3.
+    # A blank product name switches back to metadata resolution.
+    allow-jdbc-metadata-access: false
+    database-product-name: DB2 UDB for AS/400
+    database-major-version: 7
+    database-minor-version: 3
+  library:
+    http-param-name: library
+    # Library list of the default connection, set at generation time.
+    # Overridden by the APP_IBMI_LIBRARIES environment variable, itself overridden by the
+    # --application.library.default-list=LIB1,LIB2 launch argument (see ./launch.sh --libraries).
+    default-list: ${APP_IBMI_LIBRARIES:XMAIQUIZ}
+
+# Swagger UI — runtime-scans all generated controllers into one live API explorer at /swagger-ui.html
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
+# logging has been moved to ./logback-spring.xml

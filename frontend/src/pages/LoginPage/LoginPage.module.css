@@ -1,0 +1,66 @@
+@import "tailwindcss" reference;
+
+.container {
+    @apply min-h-screen flex items-center justify-center bg-gray-100;
+}
+
+.card {
+    @apply max-w-md w-full pt-10 px-3 pb-3 bg-white rounded-[18px] shadow-lg;
+}
+
+.logo_container {
+    @apply flex justify-center mb-8;
+}
+
+.logo {
+    @apply h-12;
+}
+
+.title {
+    @apply text-2xl font-bold text-center text-gray-800 mb-6;
+}
+
+.error_message {
+    @apply mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-md;
+}
+
+.form_group {
+    @apply mb-4 flex flex-col gap-1.5;
+}
+
+.form_group_last {
+    @apply mb-6;
+}
+
+.label {
+    @apply block text-gray-700 font-medium mb-2;
+}
+
+.input_wrapper {
+    @apply relative;
+}
+
+.icon_wrapper {
+    @apply absolute top-0 bottom-0 left-0 pl-3 flex items-center pointer-events-none;
+}
+
+.input {
+    @apply w-full border border-gray-300 rounded-md;
+}
+
+.input:focus {
+    @apply outline-none;
+    @apply ring-2 ring-[var(--brand-color)]
+}
+
+.input:disabled {
+    @apply opacity-50 cursor-not-allowed;
+}
+
+.submit_button {
+    @apply w-full;
+}
+
+.footer {
+    @apply mt-6 text-center text-sm text-gray-600;
+}

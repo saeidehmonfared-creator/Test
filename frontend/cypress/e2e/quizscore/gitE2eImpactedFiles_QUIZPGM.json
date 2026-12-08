@@ -1,0 +1,8 @@
+[
+  "frontend/cypress/e2e/quizscore/quiz-screen.cy.ts",
+  "frontend/cypress/e2e/quizscore/gitE2eImpactedFiles_QUIZPGM.json",
+  "frontend/cypress/support/quizscore-constants.ts",
+  "frontend/cypress/fixtures/quizscore/quiz-round.json",
+  "frontend/cypress/fixtures/quizscore/check-answers-validation-error.json",
+  "frontend/cypress/fixtures/quizscore/check-answers-success.json"
+]

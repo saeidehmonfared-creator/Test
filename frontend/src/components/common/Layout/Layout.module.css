@@ -1,0 +1,81 @@
+@import "tailwindcss" reference;
+
+/* Layout Component Styles */
+.layout_container {
+    @apply min-h-screen flex flex-col;
+}
+
+/* Header Styles */
+/* TODO: CSS variable must remain as-is - No conversion needed */
+.layout_header {
+    background-color: var(--brand-color);
+    @apply text-white shadow-md;
+}
+
+.layout_header_content {
+    @apply max-w-screen-xl mx-auto py-3 px-4;
+    @apply flex justify-between items-center;
+}
+
+.layout_header_content a:link,
+.layout_header_content a:visited {
+    @apply text-white no-underline;
+}
+
+.layout_header_brand {
+    @apply flex items-center gap-4 transition-opacity duration-150 ease-in-out;
+}
+
+.layout_header_brand:hover {
+    @apply opacity-90;
+}
+
+.layout_header_title {
+    @apply text-xl font-semibold w-full whitespace-nowrap;
+}
+
+.layout_header_user {
+    @apply flex items-center gap-4;
+}
+
+.layout_header_username {
+    @apply text-sm leading-5 flex items-center;
+}
+
+.layout_header_user_icon {
+    @apply mr-1 text-white;
+}
+
+.layout_header_username_text {
+    @apply font-medium ml-1;
+}
+
+/* Main Content Styles */
+.layout_main {
+    @apply flex-grow w-4/5 mx-auto p-3;
+}
+
+/* Footer Styles */
+.layout_footer {
+    @apply bg-gray-100 border-t border-gray-200 py-4;
+}
+
+.layout_footer_content {
+    @apply max-w-screen-xl mx-auto px-4;
+    @apply text-center text-gray-600 text-sm leading-5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .layout_header_content {
+        @apply flex-col gap-2;
+    }
+
+    .layout_header_user {
+        @apply flex-col gap-2;
+    }
+
+    .layout_header_title {
+        @apply text-lg;
+    }
+}

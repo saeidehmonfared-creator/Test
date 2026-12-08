@@ -1,0 +1,6 @@
+     A          R SCORER                    TEXT('Quiz round score')                                 
+     A            SCTIME          Z         COLHDG('Taken at')                                       
+     A            SCUSER        10A         COLHDG('User')                                           
+     A            SCSCORE        1S 0       COLHDG('Score')                                          
+     A          K SCTIME                                                                             
+     A          K SCUSER                                                                             

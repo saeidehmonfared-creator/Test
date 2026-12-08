@@ -1,0 +1,3 @@
+{{! Compact override of JavaSpring/pathParams.mustache: binding + bean validation only (no
+    @Parameter, no @Nullable). }}
+{{#isPathParam}}{{#useBeanValidation}}{{>beanValidationPathParams}}{{/useBeanValidation}}@PathVariable("{{baseName}}"){{>dateTimeParam}} {{{dataType}}} {{paramName}}{{/isPathParam}}

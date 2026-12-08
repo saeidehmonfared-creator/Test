@@ -1,0 +1,24 @@
+{
+  "programName" : "QUIZPGM",
+  "library" : "XMAIQUIZ",
+  "calledPrograms" : [ ],
+  "callerPrograms" : [ ],
+  "referredFiles" : [ {
+    "file" : "QUIZDSPF",
+    "library" : "XMAIQUIZ",
+    "type" : "*FILE",
+    "attribute" : "DSPF",
+    "description" : "XMAI demo quiz screen",
+    "usage" : "Update/Output"
+  }, {
+    "file" : "QUIZSCORE",
+    "library" : "XMAIQUIZ",
+    "type" : "*FILE",
+    "attribute" : "PF",
+    "description" : "XMAI demo quiz scores",
+    "usage" : "Output"
+  } ],
+  "entryParameters" : [ ],
+  "interactiveProgram" : true,
+  "entryPointProgram" : true
+}

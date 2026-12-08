@@ -1,0 +1,39 @@
+-- =====================================================
+-- IBM i Shared State Field Table Setup Documentation & Validation
+-- =====================================================
+--
+-- IMPORTANT: This table must be created MANUALLY on IBM i before starting the application.
+-- Spring Boot cannot handle IBM i's complex SQL syntax for idempotent operations.
+--
+-- MANUAL SETUP INSTRUCTIONS:
+-- ===========================
+--
+-- 1. Connect to your IBM i system using a SQL client (ACS, STRSQL, etc.)
+--
+-- 2. Create the shared state field table in your schema (library):
+--    Note: Replace LIBRARY_SCHEMA with your actual library name from the default-list configuration.
+--
+--    CREATE TABLE LIBRARY_SCHEMA.APP_SHARED_STATE_FIELD
+--        FOR SYSTEM NAME APPSHSTFLD (
+--        FIELD_ID FOR COLUMN FIELDID INTEGER NOT NULL
+--            GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
+--        SHARED_STATE_ID FOR COLUMN SHSTID INTEGER NOT NULL,
+--        FIELD_NAME FOR COLUMN FLDNAME VARCHAR(50) NOT NULL,
+--        FIELD_TYPE FOR COLUMN FLDTYPE VARCHAR(10) NOT NULL,
+--        FIELD_LENGTH FOR COLUMN FLDLEN INTEGER NOT NULL,
+--        FIELD_DECIMALS FOR COLUMN FLDDEC INTEGER,
+--        FIELD_OFFSET FOR COLUMN FLDOFF INTEGER NOT NULL,
+--        FIELD_VALUE FOR COLUMN FLDVAL VARCHAR(4000),
+--        LAST_MODIFIED FOR COLUMN LASTMOD TIMESTAMP,
+--        LAST_MODIFIED_USER FOR COLUMN LASTUSER VARCHAR(50),
+--        PRIMARY KEY (FIELD_ID),
+--        UNIQUE (SHARED_STATE_ID, FIELD_NAME)
+--    );
+--
+-- 3. Create indexes for performance:
+--    CREATE INDEX IDX_SHARED_STATE_FIELD_SHARED_STATE_ID
+--        ON LIBRARY_SCHEMA.APP_SHARED_STATE_FIELD (SHARED_STATE_ID);
+--    CREATE INDEX IDX_SHARED_STATE_FIELD_NAME
+--        ON LIBRARY_SCHEMA.APP_SHARED_STATE_FIELD (FIELD_NAME);
+--
+-- =====================================================

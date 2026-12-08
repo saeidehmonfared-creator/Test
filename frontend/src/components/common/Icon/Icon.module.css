@@ -1,0 +1,58 @@
+@import "tailwindcss" reference;
+
+/* Icon Component Styles */
+.icon_base {
+  @apply inline-block;
+}
+
+/* Size variants */
+.icon_sm {
+  @apply h-4 w-4;
+}
+
+.icon_md {
+  @apply h-5 w-5;
+}
+
+.icon_lg {
+  @apply h-6 w-6;
+}
+
+.icon_xl {
+  @apply h-8 w-8;
+}
+
+/* Color variants */
+.icon_primary {
+  @apply text-teal-500;
+}
+
+.icon_secondary {
+  @apply text-gray-500;
+}
+
+.icon_danger {
+  @apply text-red-500;
+}
+
+.icon_warning {
+  @apply text-yellow-500;
+}
+
+.icon_success {
+  @apply text-green-500;
+}
+
+.icon_info {
+  @apply text-blue-500;
+}
+
+/* Interactive states */
+.icon_base:hover {
+  @apply transition-colors duration-150;
+}
+
+/* Accessibility */
+.icon_base[aria-hidden="true"] {
+  @apply select-none;
+}

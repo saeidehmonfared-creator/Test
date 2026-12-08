@@ -1,0 +1,128 @@
+/* PageLayout Component Styles */
+
+.page_content_container {
+	margin: 20px 0px;
+}
+
+/* Remove bottom border from card header */
+.page_layout_card_header {
+	border-bottom: none !important;
+	margin-bottom: 0 !important;
+	padding-top: 0 !important;
+}
+
+.page_layout_header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+}
+
+.page_layout_title {
+	margin: 0 !important;
+	text-align: left !important;
+	flex: 1;
+}
+
+.page_layout_details {
+	font-size: 0.875rem;
+	color: #6b7280;
+	margin: 0;
+	line-height: 1.5;
+	margin-top: 10px;
+}
+
+.page_layout_actions {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.page_layout_content {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.page_card,
+.page_body_card {
+	padding-left: 24px !important;
+	padding-right: 24px !important;
+}
+
+.page_body_card {
+	padding-top: 20px !important;
+	padding-bottom: 20px !important;
+}
+
+/* Error/Message Display Shared Classes */
+
+.message_error,
+.message_info,
+.message_success,
+.message_warning {
+	padding: 1rem;
+	border-radius: 0.25rem;
+	border-left: 4px solid;
+}
+
+.message_error_text,
+.message_info_text,
+.message_success_text,
+.message_warning_text {
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.message_error {
+	border-color: #ef4444;
+	background-color: #fef2f2;
+}
+
+.message_error_text {
+	color: #7f1d1d;
+}
+
+.message_info {
+	border-color: #3b82f6;
+	background-color: #eff6ff;
+}
+
+.message_info_text {
+	color: #1e3a8a;
+}
+
+.message_success {
+	border-color: #22c55e;
+	background-color: #f0fdf4;
+}
+
+.message_success_text {
+	color: #14532d;
+}
+
+.message_warning {
+	border-color: #eab308;
+	background-color: #fefce8;
+}
+
+.message_warning_text {
+	color: #713f12;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+	.page_layout_header {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.75rem;
+	}
+
+	.page_layout_actions {
+		width: 100%;
+	}
+
+	.page_layout_details {
+		font-size: 0.8125rem;
+	}
+}

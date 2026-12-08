@@ -1,0 +1,111 @@
+-- =====================================================
+-- IBM i Shared State Tables - Migration Runbook (existing installations only)
+-- =====================================================
+--
+-- IMPORTANT: Run this MANUALLY, and only if your library already holds shared state tables under
+-- an older name. The application never creates, renames or migrates these tables.
+-- New installations do not need this file: create the tables with schema-db2-shared-state.sql and
+-- schema-db2-shared-state-field.sql instead.
+--
+-- This version of the application reads and writes:
+--   APP_SHARED_STATE        (system name APPSHST)
+--   APP_SHARED_STATE_FIELD  (system name APPSHSTFLD)
+--
+-- Find which case applies to each library that holds the tables (replace LIBRARY_SCHEMA):
+--
+--    SELECT TABLE_NAME, SYSTEM_TABLE_NAME FROM QSYS2.SYSTABLES
+--     WHERE TABLE_SCHEMA = 'LIBRARY_SCHEMA'
+--       AND TABLE_NAME IN ('ORIGAMI_SHARED_STATE', 'ORIGAMI_SHARED_STATE_FIELD',
+--                          'ORIGAMI_DATA_AREA', 'ORIGAMI_DATA_AREA_FIELD',
+--                          'APP_SHARED_STATE', 'APP_SHARED_STATE_FIELD');
+--
+--   - APP_SHARED_STATE and APP_SHARED_STATE_FIELD listed: nothing to do.
+--   - ORIGAMI_SHARED_STATE and ORIGAMI_SHARED_STATE_FIELD listed: follow CASE A.
+--   - ORIGAMI_DATA_AREA and ORIGAMI_DATA_AREA_FIELD listed: follow CASE B.
+--   - Nothing listed: new installation, see schema-db2-shared-state*.sql.
+--
+-- BEFORE YOU START (both cases):
+-- ==============================
+-- - Migrate a library only when you deploy an application version that uses the APP_* names.
+--   Applications generated earlier keep using the old names and stop working once the tables are
+--   renamed.
+-- - Stop every application instance that uses the library: the tables must not be in use.
+-- - Save the library (or at least the tables) first, for example with SAVOBJ.
+--
+-- =====================================================
+-- CASE A: ORIGAMI_SHARED_STATE / ORIGAMI_SHARED_STATE_FIELD -> APP_*
+-- =====================================================
+-- Same structure, only the table names change. RENAME keeps the data, the identity values, the
+-- indexes, the constraints and the authorities.
+--
+--    RENAME TABLE LIBRARY_SCHEMA.ORIGAMI_SHARED_STATE
+--        TO APP_SHARED_STATE FOR SYSTEM NAME APPSHST;
+--    RENAME TABLE LIBRARY_SCHEMA.ORIGAMI_SHARED_STATE_FIELD
+--        TO APP_SHARED_STATE_FIELD FOR SYSTEM NAME APPSHSTFLD;
+--
+-- Rollback (with the previous application version):
+--
+--    RENAME TABLE LIBRARY_SCHEMA.APP_SHARED_STATE
+--        TO ORIGAMI_SHARED_STATE FOR SYSTEM NAME ORGSHST;
+--    RENAME TABLE LIBRARY_SCHEMA.APP_SHARED_STATE_FIELD
+--        TO ORIGAMI_SHARED_STATE_FIELD FOR SYSTEM NAME ORGSHSTFLD;
+--
+-- =====================================================
+-- CASE B: ORIGAMI_DATA_AREA / ORIGAMI_DATA_AREA_FIELD -> APP_*
+-- =====================================================
+-- The legacy tables also use different column names (DATA_AREA_ID instead of SHARED_STATE_ID,
+-- and other system column names), so they cannot simply be renamed. Create the new tables and
+-- copy the rows into them, keeping the ids; the legacy tables stay untouched for rollback.
+--
+-- 1. Create APP_SHARED_STATE and APP_SHARED_STATE_FIELD with their indexes, as described in
+--    schema-db2-shared-state.sql and schema-db2-shared-state-field.sql.
+--
+-- 2. Copy the rows:
+--
+--    INSERT INTO LIBRARY_SCHEMA.APP_SHARED_STATE
+--        (SHARED_STATE_ID, NAME, LIBRARY_NAME, DESCRIPTION, TYPE, LENGTH,
+--         CREATION_DATE, CREATION_USER, LAST_MODIFIED, LAST_MODIFIED_USER,
+--         IS_LOCKED, IS_SHARED, LOCKING_JOB, LOCKING_USER, INSTANCE_ID)
+--        OVERRIDING SYSTEM VALUE
+--        SELECT DATA_AREA_ID, NAME, LIBRARY_NAME, DESCRIPTION, TYPE, LENGTH,
+--               CREATION_DATE, CREATION_USER, LAST_MODIFIED, LAST_MODIFIED_USER,
+--               IS_LOCKED, IS_SHARED, LOCKING_JOB, LOCKING_USER, INSTANCE_ID
+--          FROM LIBRARY_SCHEMA.ORIGAMI_DATA_AREA;
+--
+--    INSERT INTO LIBRARY_SCHEMA.APP_SHARED_STATE_FIELD
+--        (FIELD_ID, SHARED_STATE_ID, FIELD_NAME, FIELD_TYPE, FIELD_LENGTH, FIELD_DECIMALS,
+--         FIELD_OFFSET, FIELD_VALUE, LAST_MODIFIED, LAST_MODIFIED_USER)
+--        OVERRIDING SYSTEM VALUE
+--        SELECT FIELD_ID, DATA_AREA_ID, FIELD_NAME, FIELD_TYPE, FIELD_LENGTH, FIELD_DECIMALS,
+--               FIELD_OFFSET, FIELD_VALUE, LAST_MODIFIED, LAST_MODIFIED_USER
+--          FROM LIBRARY_SCHEMA.ORIGAMI_DATA_AREA_FIELD;
+--
+-- 3. Restart the identity columns after the copied ids. Get the next values:
+--
+--    SELECT COALESCE(MAX(SHARED_STATE_ID), 0) + 1 FROM LIBRARY_SCHEMA.APP_SHARED_STATE;
+--    SELECT COALESCE(MAX(FIELD_ID), 0) + 1 FROM LIBRARY_SCHEMA.APP_SHARED_STATE_FIELD;
+--
+--    then use them in place of NEXT_STATE_ID and NEXT_FIELD_ID:
+--
+--    ALTER TABLE LIBRARY_SCHEMA.APP_SHARED_STATE
+--        ALTER COLUMN SHARED_STATE_ID RESTART WITH NEXT_STATE_ID;
+--    ALTER TABLE LIBRARY_SCHEMA.APP_SHARED_STATE_FIELD
+--        ALTER COLUMN FIELD_ID RESTART WITH NEXT_FIELD_ID;
+--
+-- 4. Check that the row counts match:
+--
+--    SELECT (SELECT COUNT(*) FROM LIBRARY_SCHEMA.ORIGAMI_DATA_AREA),
+--           (SELECT COUNT(*) FROM LIBRARY_SCHEMA.APP_SHARED_STATE),
+--           (SELECT COUNT(*) FROM LIBRARY_SCHEMA.ORIGAMI_DATA_AREA_FIELD),
+--           (SELECT COUNT(*) FROM LIBRARY_SCHEMA.APP_SHARED_STATE_FIELD)
+--      FROM SYSIBM.SYSDUMMY1;
+--
+-- 5. Once the new application version runs correctly, the legacy tables can be dropped:
+--
+--    DROP TABLE LIBRARY_SCHEMA.ORIGAMI_DATA_AREA_FIELD;
+--    DROP TABLE LIBRARY_SCHEMA.ORIGAMI_DATA_AREA;
+--
+-- Rollback (before step 5): drop APP_SHARED_STATE_FIELD and APP_SHARED_STATE and redeploy the
+-- previous application version, which still uses the legacy tables.
+--
+-- =====================================================

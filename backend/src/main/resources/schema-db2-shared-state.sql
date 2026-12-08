@@ -1,0 +1,61 @@
+-- =====================================================
+-- IBM i Shared State Table Setup Documentation & Validation
+-- =====================================================
+--
+-- IMPORTANT: This table must be created MANUALLY on IBM i before starting the application.
+-- Spring Boot cannot handle IBM i's complex SQL syntax for idempotent operations.
+--
+-- MANUAL SETUP INSTRUCTIONS:
+-- ===========================
+--
+-- 1. Connect to your IBM i system using a SQL client (ACS, STRSQL, etc.)
+--
+-- 2. Create the shared state table in your schema (library):
+--    Note: Replace LIBRARY_SCHEMA with your actual library name from the default-list configuration.
+--
+--    CREATE TABLE LIBRARY_SCHEMA.APP_SHARED_STATE
+--        FOR SYSTEM NAME APPSHST (
+--        SHARED_STATE_ID FOR COLUMN SHSTID INTEGER NOT NULL
+--            GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
+--        NAME FOR COLUMN SHSTNM VARCHAR(50) NOT NULL,
+--        LIBRARY_NAME FOR COLUMN LIBNAME VARCHAR(50) NOT NULL,
+--        DESCRIPTION FOR COLUMN SHSTDSC VARCHAR(255),
+--        TYPE FOR COLUMN SHSTTYP VARCHAR(10) NOT NULL,
+--        LENGTH FOR COLUMN SHSTLEN INTEGER NOT NULL,
+--        CREATION_DATE FOR COLUMN CRTDATE TIMESTAMP,
+--        CREATION_USER FOR COLUMN CRTUSER VARCHAR(50),
+--        LAST_MODIFIED FOR COLUMN LASTMOD TIMESTAMP,
+--        LAST_MODIFIED_USER FOR COLUMN MODUSER VARCHAR(50),
+--        IS_LOCKED FOR COLUMN ISLOCKED CHAR(1) DEFAULT '0',
+--        IS_SHARED FOR COLUMN ISSHARED CHAR(1) DEFAULT '0',
+--        LOCKING_JOB FOR COLUMN LOCKJOB VARCHAR(50),
+--        LOCKING_USER FOR COLUMN LOCKUSER VARCHAR(50),
+--        INSTANCE_ID FOR COLUMN INSTID VARCHAR(50) NOT NULL,
+--        PRIMARY KEY (SHARED_STATE_ID),
+--        UNIQUE (NAME, LIBRARY_NAME, INSTANCE_ID)
+--    );
+--
+-- 3. Create indexes for performance:
+--    CREATE INDEX IDX_SHARED_STATE_NAME
+--        ON LIBRARY_SCHEMA.APP_SHARED_STATE (NAME);
+--    CREATE INDEX IDX_SHARED_STATE_LIBRARY
+--        ON LIBRARY_SCHEMA.APP_SHARED_STATE (LIBRARY_NAME);
+--    CREATE INDEX IDX_SHARED_STATE_INSTANCE
+--        ON LIBRARY_SCHEMA.APP_SHARED_STATE (INSTANCE_ID);
+--    CREATE INDEX IDX_SHARED_STATE_TYPE
+--        ON LIBRARY_SCHEMA.APP_SHARED_STATE (TYPE);
+--
+-- 4. Grant permissions (adjust as needed for your security requirements):
+--    GRANT ALL ON LIBRARY_SCHEMA.APP_SHARED_STATE TO PUBLIC;
+--
+-- CONFIGURATION:
+-- ==============
+-- - Schema name: Comes from the 'default-list' configuration in application.yml
+-- - Instance ID: Configurable via 'application.metrics.instance-id' property (default: SYSTEM)
+--
+-- To use a different instance ID, add to the existing 'application' section of your application.yml:
+--   application:
+--     metrics:
+--       instance-id: YOUR_INSTANCE_NAME
+--
+-- =====================================================

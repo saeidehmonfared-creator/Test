@@ -1,0 +1,158 @@
+/* Toggle wrapper */
+.toggle_wrapper {
+	display: inline-flex;
+	align-items: center;
+}
+
+.toggle_wrapper_disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* Label wrapper - handles keyboard interaction */
+.toggle_label_wrapper {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	cursor: pointer;
+	user-select: none;
+	outline: none;
+}
+
+.toggle_label_wrapper_left {
+	flex-direction: row-reverse;
+}
+
+.toggle_label_wrapper_right {
+	flex-direction: row;
+}
+
+.toggle_wrapper_disabled .toggle_label_wrapper {
+	cursor: not-allowed;
+}
+
+.toggle_label_wrapper:focus-visible .toggle_switch {
+	outline: 2px solid var(--primary-color);
+	outline-offset: 2px;
+}
+
+/* Hidden checkbox input */
+.toggle_input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+/* Toggle switch container */
+.toggle_switch {
+	position: relative;
+	display: inline-block;
+	border-radius: 9999px;
+	background-color: #d1d5db;
+	transition: background-color 0.2s ease-in-out;
+	flex-shrink: 0;
+}
+
+.toggle_switch_checked {
+	background-color: var(--primary-color);
+}
+
+.toggle_switch_disabled {
+	cursor: not-allowed;
+}
+
+/* Size variants for switch */
+.toggle_switch_small {
+	width: 2.25rem;
+	height: 1.25rem;
+}
+
+.toggle_switch_medium {
+	width: 2.75rem;
+	height: 1.5rem;
+}
+
+.toggle_switch_large {
+	width: 3.5rem;
+	height: 2rem;
+}
+
+/* Toggle slider (the circle that moves) */
+.toggle_slider {
+	position: absolute;
+	top: 50%;
+	left: 0.125rem;
+	transform: translateY(-50%);
+	background-color: #ffffff;
+	border-radius: 50%;
+	transition: transform 0.2s ease-in-out;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.toggle_slider_checked {
+	/* Transform will be set by size-specific classes */
+}
+
+/* Size variants for slider */
+.toggle_slider_small {
+	width: 1rem;
+	height: 1rem;
+}
+
+.toggle_slider_small.toggle_slider_checked {
+	transform: translate(1rem, -50%);
+}
+
+.toggle_slider_medium {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+.toggle_slider_medium.toggle_slider_checked {
+	transform: translate(1.25rem, -50%);
+}
+
+.toggle_slider_large {
+	width: 1.625rem;
+	height: 1.625rem;
+}
+
+.toggle_slider_large.toggle_slider_checked {
+	transform: translate(1.5rem, -50%);
+}
+
+/* Label text */
+.toggle_label_text {
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: #374151;
+}
+
+.toggle_wrapper_disabled .toggle_label_text {
+	color: #9ca3af;
+}
+
+/* Required asterisk */
+.required_asterisk {
+	margin-left: 0.25rem;
+	color: #ef4444;
+}
+
+/* Read-only value display */
+.toggle_readonly_value {
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: #374151;
+	margin-left: 0.5rem;
+}
+
+/* Hover effects */
+.toggle_label_wrapper:hover:not(.toggle_wrapper_disabled .toggle_label_wrapper) .toggle_switch {
+	filter: brightness(0.95);
+}
+
+.toggle_label_wrapper:active:not(.toggle_wrapper_disabled .toggle_label_wrapper) .toggle_switch {
+	filter: brightness(0.9);
+}

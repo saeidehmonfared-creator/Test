@@ -1,0 +1,447 @@
+openapi: 3.0.3
+info:
+  title: Quiz Score API
+  description: "Modernized contract for an interactive multiple-choice quiz program that presents randomly selected questions, collects and validates answers, scores the round, and records the result."
+  version: 1.0.0
+  x-legacy-program: QUIZPGM
+servers:
+  - url: /api/v1/quizscore
+tags:
+  - name: quizScore
+    description: Quiz round and score operations
+paths:
+  /quiz-rounds/actions/start:
+    post:
+      operationId: startQuizRound
+      tags:
+        - quizScore
+      summary: Start a new quiz round with 5 randomly selected questions (legacy New Questions function)
+      description: "Selects 5 questions at random from the 20-question bank using a Fisher-Yates partial shuffle driven by the CEERAN0 random-number API, and returns the question set ready for answer entry. Corresponds to the newRound() procedure executed on program startup and when the user requests new questions."
+      responses:
+        "200":
+          description: A new quiz round with 5 questions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuizScoreRoundDto"
+        "422":
+          description: Business rule violation (shared framework error body)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorMessageDto"
+  /quiz-rounds/actions/check-answers:
+    post:
+      operationId: checkAnswers
+      tags:
+        - quizScore
+      summary: "Validate and score a set of answers, then record the result (legacy Check Answers function)"
+      description: |
+        Performs two passes over the submitted answers. Pass 1 (validation): each answer must be exactly one of A, B, C, or D; a blank or any other character is invalid. If any answer is invalid the response carries validation error details and no score is written. Pass 2 (scoring, reached only when all answers are valid): each answer is compared to the stored correct answer key, per-question feedback is produced, the total correct count is computed, and a score record is appended to the QUIZSCORE file with the current timestamp and the authenticated job user profile. After a successful scoring pass the round is locked — re-submitting the same answers is not permitted; the caller must start a new round.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuizScoreCheckAnswersRequestDto"
+      responses:
+        "200":
+          description: |
+            Answer check result — either a validation-error payload (when one or more answers are invalid) or a scored result payload (when all answers are valid and the score has been recorded). Discriminate on the structure: a validationError property present indicates a validation failure; a questionResults array present indicates a successfully scored round.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuizScoreCheckAnswersResultDto"
+        "400":
+          description: Bean validation failure on the request body
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "422":
+          description: Business rule violation (shared framework error body)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorMessageDto"
+  /scores:
+    get:
+      operationId: listScores
+      tags:
+        - quizScore
+      summary: List recorded quiz scores with pagination (legacy QUIZSCORE output file read function)
+      description: Returns a paginated list of score records from the QUIZSCORE file. Supports optional filtering by user profile name.
+      parameters:
+        - $ref: "#/components/parameters/PageParam"
+        - $ref: "#/components/parameters/SizeParam"
+        - $ref: "#/components/parameters/SortParam"
+        - name: scoreUser
+          in: query
+          required: false
+          description: Filter scores by job user profile name
+          schema:
+            type: string
+            maxLength: 10
+      responses:
+        "200":
+          description: One page of score records
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuizScorePagedListDto"
+        "400":
+          description: Invalid pagination or filter parameters
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "422":
+          description: Business rule violation (shared framework error body)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorMessageDto"
+components:
+  schemas:
+    QuizScoreAnswerOption:
+      type: string
+      enum:
+        - A
+        - B
+        - C
+        - D
+      description: Valid answer option letter for a multiple-choice question
+      x-legacy-field: ANSWER
+    QuizScoreQuestionDto:
+      type: object
+      description: A single multiple-choice question as presented to the user during a quiz round
+      required:
+        - questionNumber
+        - displayLines
+        - lineOptionTags
+      properties:
+        questionNumber:
+          type: integer
+          format: int32
+          description: 1-based index of this question in the 20-question bank (1–20); used as the question identifier when submitting answers via checkAnswers
+        displayLines:
+          type: array
+          description: Up to 6 word-wrapped display lines containing the question text and answer options
+          items:
+            $ref: "#/components/schemas/QuizScoreDisplayLineDto"
+        lineOptionTags:
+          type: string
+          maxLength: 6
+          description: "6-character tag string; each character is the answer option letter (A–D) for lines belonging to an answer choice, or a space for question-text lines and unused slots"
+          x-legacy-field: LINEOPT
+    QuizScoreDisplayLineDto:
+      type: object
+      description: "A single word-wrapped display line within a question block, with its line-type tag"
+      required:
+        - lineIndex
+        - text
+        - lineTag
+      properties:
+        lineIndex:
+          type: integer
+          format: int32
+          description: 1-based index of this line within the question block (1–6)
+        text:
+          type: string
+          maxLength: 78
+          description: "Display text for this line (question text or answer option text, word-wrapped to 78 characters)"
+          x-legacy-field: LINE1
+        lineTag:
+          type: string
+          maxLength: 1
+          description: "Tag character for this line — the answer option letter (A–D) if the line belongs to an answer option, or a space if it is a question-text or unused line"
+          x-legacy-field: LINEOPT
+    QuizScoreRoundDto:
+      type: object
+      description: A quiz round containing 5 randomly selected questions ready for answer entry
+      required:
+        - questions
+        - instructionMessage
+      properties:
+        questions:
+          type: array
+          description: The 5 questions selected for this round
+          items:
+            $ref: "#/components/schemas/QuizScoreQuestionDto"
+        instructionMessage:
+          type: string
+          maxLength: 38
+          description: Instruction message to display to the user at the start of the round
+          x-legacy-field: MSG
+        scoreDisplay:
+          type: string
+          maxLength: 13
+          description: Score display string; blank at the start of a new round
+          x-legacy-field: SCORE
+    QuizScoreAnswerEntryDto:
+      type: object
+      description: A single answer entry submitted by the user for one question in the round
+      required:
+        - questionNumber
+        - userAnswer
+      properties:
+        questionNumber:
+          type: integer
+          format: int32
+          description: 1-based index of the question in the 20-question bank (1–20), as returned in QuizScoreQuestionDto.questionNumber; identifies which question this answer belongs to
+        userAnswer:
+          $ref: "#/components/schemas/QuizScoreAnswerOption"
+    QuizScoreCheckAnswersRequestDto:
+      type: object
+      description: The set of answers submitted by the user for all 5 questions in the current round
+      required:
+        - answers
+      properties:
+        answers:
+          type: array
+          description: "Exactly 5 answer entries, one per question in the round"
+          items:
+            $ref: "#/components/schemas/QuizScoreAnswerEntryDto"
+    QuizScoreQuestionResultDto:
+      type: object
+      description: Per-question scoring feedback returned after a successful answer check
+      required:
+        - questionNumber
+        - userAnswer
+        - correctAnswerKey
+        - correct
+        - answerResultMark
+        - displayLines
+        - lineOptionTags
+      properties:
+        questionNumber:
+          type: integer
+          format: int32
+          description: 1-based index of this question in the 20-question bank (1–20), matching the value from QuizScoreQuestionDto.questionNumber
+        userAnswer:
+          $ref: "#/components/schemas/QuizScoreAnswerOption"
+        correctAnswerKey:
+          $ref: "#/components/schemas/QuizScoreAnswerOption"
+        correct:
+          type: boolean
+          description: True when the user's answer matches the correct answer key
+        answerResultMark:
+          type: string
+          maxLength: 12
+          description: "Result mark for display — 'OK' when correct, or 'X  Answer: x' (where x is the correct letter) when wrong"
+          x-legacy-field: MARK
+        displayLines:
+          type: array
+          description: "The word-wrapped display lines for this question, with line-type tags for color rendering"
+          items:
+            $ref: "#/components/schemas/QuizScoreDisplayLineDto"
+        lineOptionTags:
+          type: string
+          maxLength: 6
+          description: 6-character tag string used to determine per-line color rendering after scoring
+          x-legacy-field: LINEOPT
+    QuizScoreAnswerValidationErrorDto:
+      type: object
+      description: Validation error detail for a single question whose answer was invalid
+      required:
+        - questionNumber
+        - errorMessage
+      properties:
+        questionNumber:
+          type: integer
+          format: int32
+          description: The 1-based question number (within the round) whose answer failed validation
+        errorMessage:
+          type: string
+          maxLength: 38
+          description: "Validation error message for this question (e.g. 'Question N: type A, B, C or D.')"
+          x-legacy-field: MSG
+    QuizScoreCheckAnswersResultDto:
+      type: object
+      description: |
+        Result of the check-answers action. When validationErrors is present and non-empty, one or more answers were invalid and no score was recorded — the caller should highlight the offending questions and prompt the user to correct them. When questionResults is present, all answers were valid, each question has been marked, and the score has been recorded; scoreDisplay carries the formatted result string. Discriminate on the presence of validationErrors vs. questionResults.
+      properties:
+        validationErrors:
+          type: array
+          description: Present when one or more answers are invalid; contains one entry per failing question
+          items:
+            $ref: "#/components/schemas/QuizScoreAnswerValidationErrorDto"
+        firstInvalidQuestionNumber:
+          type: integer
+          format: int32
+          description: "The question number of the first invalid answer, used to scroll the view to the first error; present only when validationErrors is non-empty"
+        questionResults:
+          type: array
+          description: Present when all answers are valid; contains per-question scoring feedback for all 5 questions
+          items:
+            $ref: "#/components/schemas/QuizScoreQuestionResultDto"
+        totalCorrect:
+          type: integer
+          format: int32
+          description: Number of correct answers (0–5); present only when all answers were valid and scoring succeeded
+          x-legacy-field: SCSCORE
+        scoreDisplay:
+          type: string
+          maxLength: 13
+          description: "Formatted score string for display (e.g. 'Score: 3 of 5'); present only when scoring succeeded"
+          x-legacy-field: SCORE
+        instructionMessage:
+          type: string
+          maxLength: 38
+          description: Instruction or status message to display after the check (error prompt or post-scoring prompt)
+          x-legacy-field: MSG
+    QuizScoreDto:
+      type: object
+      description: A recorded quiz score entry from the QUIZSCORE file
+      required:
+        - scoreTime
+        - scoreUser
+        - score
+      properties:
+        scoreTime:
+          type: string
+          format: date-time
+          description: Date and time the quiz round was completed
+          x-legacy-field: SCTIME
+        scoreUser:
+          type: string
+          maxLength: 10
+          description: Job user profile name of the user who completed the round
+          x-legacy-field: SCUSER
+        score:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 5
+          description: Number of correct answers out of 5
+          x-legacy-field: SCSCORE
+    QuizScorePagedListDto:
+      type: object
+      required:
+        - items
+        - totalElements
+        - totalPages
+        - page
+        - size
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/QuizScoreDto"
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+          format: int32
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+    ValidationErrorResponse:
+      type: object
+      description: Returned with HTTP 400 when the request fails input validation (bean validation / DataAnnotations on the request body or on constrained parameters). One entry per failing field.
+      x-implementation: ValidationErrorResponseDto
+      required:
+        - statusCode
+        - message
+        - timestamp
+        - validationErrors
+      properties:
+        statusCode:
+          type: integer
+          format: int32
+          description: HTTP status code (400).
+        message:
+          type: string
+          description: General error message.
+        timestamp:
+          type: string
+          description: ISO-8601 date-time at which the error occurred.
+        path:
+          type: string
+          description: Request path that caused the error.
+        method:
+          type: string
+          description: HTTP method of the request.
+        validationErrors:
+          type: array
+          description: Field-level validation errors.
+          items:
+            $ref: "#/components/schemas/ValidationErrorDto"
+    ValidationErrorDto:
+      type: object
+      description: One field-level validation error.
+      x-implementation: ValidationErrorDto
+      required:
+        - field
+        - message
+      properties:
+        field:
+          type: string
+          description: Name of the field that failed validation.
+        message:
+          type: string
+          description: Validation error message.
+    ErrorMessageDto:
+      type: object
+      description: "Returned with HTTP 422 when a business rule rejects the request — including \"record not found\" on get/update/delete by key, which the application treats as a business condition, never as 404. The same shape is returned with HTTP 500 for technical failures; 500 is not declared per operation because it carries no operation-specific meaning."
+      x-implementation: ErrorMessageDto
+      required:
+        - statusCode
+        - message
+        - timestamp
+      properties:
+        statusCode:
+          type: integer
+          format: int32
+          description: HTTP status code (422 for business-rule violations).
+        message:
+          type: string
+          description: "Business error message, suitable for display."
+        cause:
+          type: string
+          description: "Root-cause exception class name (diagnostic, may be absent)."
+        causeMessage:
+          type: string
+          description: "Root-cause message (diagnostic, may be absent)."
+        timestamp:
+          type: string
+          description: ISO-8601 date-time at which the error occurred.
+        path:
+          type: string
+          description: Request path that caused the error.
+        method:
+          type: string
+          description: HTTP method of the request.
+  parameters:
+    PageParam:
+      name: page
+      in: query
+      required: false
+      description: Zero-based page index.
+      schema:
+        type: integer
+        format: int32
+        minimum: 0
+        default: 0
+    SizeParam:
+      name: size
+      in: query
+      required: false
+      description: Number of items per page (1 to 200).
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 200
+        default: 20
+    SortParam:
+      name: sort
+      in: query
+      required: false
+      description: "Sort expression, `property[,asc|desc]`."
+      schema:
+        type: string

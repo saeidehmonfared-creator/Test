@@ -1,0 +1,56 @@
+{{! {Tag}Controller - routing, parameter binding and bean validation only; every operation forwards
+    to the {Tag}Service business interface (api.mustache, rendered into the service package).
+
+    Registered as a user-defined API template (folder = controller package, destination filename =
+    `Controller.java`) instead of the stock `apiController.mustache` slot: the generator never
+    overwrites an existing spring controller file, and in-workspace regeneration must refresh the
+    routing. Success status is the contract's 2xx response (position-independent: the generator
+    keeps exact codes in spec order, so `responses.0` may be the 400); 400 and 422 are produced by
+    the skeleton's GlobalExceptionHandler. Keep in sync with the pinned generator version
+    (ContractRegenVersionParityTest); shipped to workspaces via tools/openapi-templates/. }}
+package {{package}};
+
+{{#imports}}import {{import}};
+{{/imports}}
+import {{servicePackage}}.{{#operations}}{{classname}}{{/operations}}Service;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+{{#useBeanValidation}}
+import {{javaxPackage}}.validation.Valid;
+import {{javaxPackage}}.validation.constraints.*;
+{{/useBeanValidation}}
+import java.util.List;
+import java.util.Map;
+import {{javaxPackage}}.annotation.Generated;
+
+{{>generatedAnnotation}}
+
+@RestController
+@RequestMapping("{{{basePathWithoutHost}}}")
+@Tag(name = "{{{tagName}}}", description = {{#tagDescription}}"{{{.}}}"{{/tagDescription}}{{^tagDescription}}"the {{{tagName}}} API"{{/tagDescription}})
+{{#operations}}
+public class {{classname}}Controller {
+
+    private final {{classname}}Service service;
+
+    public {{classname}}Controller({{classname}}Service service) {
+        this.service = service;
+    }
+{{#operation}}
+
+    /**
+     * {{httpMethod}} {{{path}}}{{#summary}} : {{.}}{{/summary}}
+     */
+    @Operation(operationId = "{{{operationId}}}"{{#summary}}, summary = "{{{.}}}"{{/summary}}{{#notes}}, description = "{{{.}}}"{{/notes}})
+    @{{#lambda.titlecase}}{{#lambda.lowercase}}{{httpMethod}}{{/lambda.lowercase}}{{/lambda.titlecase}}Mapping("{{{path}}}")
+    @ResponseStatus({{#springHttpStatus}}{{#responses}}{{#is2xx}}{{{code}}}{{/is2xx}}{{/responses}}{{/springHttpStatus}})
+    public {{>returnTypes}} {{operationId}}({{#allParams}}
+            {{>queryParams}}{{>pathParams}}{{>headerParams}}{{>bodyParams}}{{>formParams}}{{>cookieParams}}{{^-last}},{{/-last}}{{/allParams}}) {
+        {{^isVoid}}return {{/isVoid}}service.{{operationId}}({{#allParams}}{{paramName}}{{^-last}}, {{/-last}}{{/allParams}});
+    }
+{{/operation}}
+}
+{{/operations}}

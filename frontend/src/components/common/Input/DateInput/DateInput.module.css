@@ -1,0 +1,69 @@
+@import "tailwindcss" reference;
+
+.date_input_container {
+    @apply relative flex items-center w-full;
+}
+
+.date_input_wrapper {
+    @apply w-full;
+}
+
+.date_input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md box-border;
+}
+
+.date_input_error {
+    @apply border-red-500;
+}
+
+.date_input:focus {
+    @apply outline-none border-blue-500;
+    @apply ring-[3px] ring-blue-500/10;
+}
+
+/* Calendar popup styling */
+.date_input_calendar {
+    @apply font-[inherit] border border-gray-300 rounded-lg;
+    @apply shadow-md;
+}
+
+/* Override react-datepicker default styles for consistency */
+:global(.react-datepicker) {
+    @apply font-[inherit];
+}
+
+:global(.react-datepicker__header) {
+    @apply bg-gray-50 border-b border-gray-200;
+}
+
+:global(.react-datepicker__current-month) {
+    @apply font-semibold text-gray-900;
+}
+
+:global(.react-datepicker__day-name) {
+    @apply text-gray-500;
+}
+
+:global(.react-datepicker__day) {
+    @apply rounded-md;
+}
+
+:global(.react-datepicker__day:hover) {
+    @apply bg-gray-200;
+}
+
+:global(.react-datepicker__day--selected) {
+    @apply bg-blue-500;
+}
+
+:global(.react-datepicker__day--selected:hover) {
+    @apply bg-blue-600;
+}
+
+:global(.react-datepicker__day--keyboard-selected) {
+    @apply bg-blue-100 text-blue-800;
+}
+
+:global(.react-datepicker__day--today) {
+    @apply font-semibold;
+}

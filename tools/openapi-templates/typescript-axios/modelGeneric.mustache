@@ -1,0 +1,92 @@
+{{!
+    Origami override of the typescript-axios interface partial.
+
+    The generator default writes only the description into a property's JSDoc, so the contract's
+    validation constraints never reached the frontend. This override writes each constraint the
+    contract declares on a property as its own JSDoc tag, which the frontend-form-validation skill
+    turns into Zod schema builder options:
+
+      @minLength / @maxLength        string length
+      @pattern                       regular expression the value must match
+      @minimum / @maximum            numeric bounds (marked "exclusive" when the contract says so)
+      @digits integer: I, fraction: F
+                                     the x-digits extension: at most I integer digits and at most
+                                     F decimal places (the legacy numeric length and decimals)
+
+    Every property gets a JSDoc block, with the property name as summary when the contract has no
+    description, so the constraint tags always have a home.
+}}
+{{#description}}
+/**
+ * {{{description}}}
+ */
+{{/description}}
+export interface {{classname}} {{#parent}}extends {{{.}}} {{/parent}}{
+{{#additionalPropertiesType}}
+    [key: string]: {{{additionalPropertiesType}}}{{#additionalPropertiesIsAnyType}}{{#hasVars}} | any{{/hasVars}}{{/additionalPropertiesIsAnyType}};
+
+{{/additionalPropertiesType}}
+{{#vars}}
+    /**
+     * {{#description}}{{{.}}}{{/description}}{{^description}}{{baseName}}{{/description}}
+    {{#minLength}}
+     * @minLength {{.}}
+    {{/minLength}}
+    {{#maxLength}}
+     * @maxLength {{.}}
+    {{/maxLength}}
+    {{#pattern}}
+     * @pattern {{{.}}}
+    {{/pattern}}
+    {{#minimum}}
+     * @minimum {{.}}{{#exclusiveMinimum}} (exclusive){{/exclusiveMinimum}}
+    {{/minimum}}
+    {{#maximum}}
+     * @maximum {{.}}{{#exclusiveMaximum}} (exclusive){{/exclusiveMaximum}}
+    {{/maximum}}
+    {{#vendorExtensions.x-digits}}
+     * @digits integer: {{integer}}, fraction: {{fraction}}
+    {{/vendorExtensions.x-digits}}
+    {{#deprecated}}
+     * @deprecated
+    {{/deprecated}}
+     */
+    '{{baseName}}'{{^required}}?{{/required}}: {{#isEnum}}{{{datatypeWithEnum}}}{{/isEnum}}{{^isEnum}}{{{dataType}}}{{/isEnum}}{{#isNullable}} | null{{/isNullable}};
+{{/vars}}
+}{{#hasEnums}}
+
+{{#vars}}
+{{#isEnum}}
+{{#stringEnums}}
+export enum {{enumName}} {
+{{#allowableValues}}
+    {{#enumVars}}
+    {{#enumDescription}}
+    /**
+    * {{.}}
+    */
+    {{/enumDescription}}
+    {{{name}}} = {{{value}}}{{^-last}},{{/-last}}
+    {{/enumVars}}
+{{/allowableValues}}
+}
+{{/stringEnums}}
+{{^stringEnums}}
+export const {{enumName}} = {
+{{#allowableValues}}
+    {{#enumVars}}
+    {{#enumDescription}}
+    /**
+    * {{.}}
+    */
+    {{/enumDescription}}
+    {{{name}}}: {{{value}}},
+    {{/enumVars}}
+{{/allowableValues}}
+} as const;
+
+export type {{enumName}} = typeof {{enumName}}[keyof typeof {{enumName}}];
+{{/stringEnums}}
+{{/isEnum}}
+{{/vars}}
+{{/hasEnums}}

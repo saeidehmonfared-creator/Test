@@ -1,0 +1,86 @@
+@import "tailwindcss" reference;
+
+/* DataGrid Component Styles */
+.data_grid {
+    @apply w-full bg-white shadow-sm;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.data_grid th {
+    @apply bg-gray-50 px-4 py-3 text-left;
+    @apply text-xs leading-4 font-medium text-gray-500;
+    @apply uppercase tracking-wide whitespace-nowrap;
+}
+
+.data_grid td {
+    @apply px-4 py-3 whitespace-nowrap;
+    @apply text-sm leading-5 text-gray-900;
+    @apply border-b border-gray-200;
+}
+
+.data_grid tr:hover {
+    @apply bg-gray-50;
+}
+
+.data_grid_container {
+    @apply mb-4 overflow-x-auto relative pb-5 rounded-lg;
+    overflow-y: visible;
+    isolation: isolate;
+}
+
+/* Overflow indicators */
+/* TODO: Pseudo-elements with complex positioning - Review needed */
+.data_grid::before,
+.data_grid::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.data_grid_container::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.1), transparent);
+}
+
+.data_grid_container::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.1), transparent);
+}
+
+/* Actions column */
+.actions_header {
+    @apply text-center;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    @apply bg-gray-50;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.actions_cell {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    @apply bg-white;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+    width: 1%;
+}
+
+.data_grid tr:hover .actions_cell {
+    @apply bg-gray-50;
+}
+
+.actions_container {
+    @apply flex gap-1.5;
+}
+
+/* Loading and empty states */
+.loading_spinner,
+.empty_state {
+    @apply p-8 text-center text-gray-500;
+}

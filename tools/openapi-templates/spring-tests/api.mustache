@@ -1,0 +1,49 @@
+{{! {Tag}Service - the business interface the generated controller forwards to.
+
+    Rendered from the spring generator's mandatory `api.mustache` slot on purpose: that slot cannot
+    be switched off, so the emitter (JavaContractEmitter) and the workspace regeneration profile
+    (tools/openapi-generator/spring-templates.yaml) re-declare it as a user-defined API template
+    whose folder is the service package and whose destination filename is `Service.java`. The slot
+    then produces {Tag}Service.java in the service package instead of an annotated {Tag}Api
+    interface, and no bare {Tag}.java is ever written - no ignore file needed.
+
+    `servicePackage` arrives as an additional property. Keep in sync with the pinned generator
+    version (ContractRegenVersionParityTest); shipped to workspaces via tools/openapi-templates/. }}
+package {{servicePackage}};
+
+{{#imports}}import {{import}};
+{{/imports}}
+import java.util.List;
+import java.util.Map;
+import {{javaxPackage}}.annotation.Generated;
+
+/**
+ * Business operations behind the {{tagName}} endpoints ({{{basePathWithoutHost}}}), generated from the
+ * program's OpenAPI contract - do not edit.
+ * Implement this interface with exactly one @Service bean: the generated {{#operations}}{{classname}}{{/operations}}Controller
+ * injects it as a required dependency. Signatures carry contract DTOs only - no HTTP types.
+ * Signal business-rule failures (including "not found") by throwing BusinessRuleException
+ * (mapped to 422); input validation (400) is enforced by the controller before these methods run.
+ */
+{{>generatedAnnotation}}
+
+{{#operations}}
+public interface {{classname}}Service {
+{{#operation}}
+
+    /**
+     * {{#summary}}{{.}}{{/summary}}{{^summary}}{{httpMethod}} {{{path}}}{{/summary}}
+    {{#notes}}
+     * {{.}}
+    {{/notes}}
+    {{#allParams}}
+     * @param {{paramName}} {{description}}{{#required}} (required){{/required}}{{^required}} (optional{{#defaultValue}}, default to {{.}}{{/defaultValue}}){{/required}}
+    {{/allParams}}
+    {{^isVoid}}
+     * @return {{#responses}}{{#is2xx}}{{message}}{{/is2xx}}{{/responses}}
+    {{/isVoid}}
+     */
+    {{>returnTypes}} {{operationId}}({{#allParams}}{{{dataType}}} {{paramName}}{{^-last}}, {{/-last}}{{/allParams}});
+{{/operation}}
+}
+{{/operations}}

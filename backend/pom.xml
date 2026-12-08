@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.5.13</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>com.freschesolutions.w1_quiz</groupId>
+  <artifactId>W1_QUIZ</artifactId>
+  <version>1.0.0</version>
+  <name>W1_QUIZ</name>
+  <description>AI generated code for application area Quiz: Interactive demo quiz that lets users self-assess their knowledge of X-Analysis concepts and records their scores. (W1_QUIZ)</description>
+
+  <properties>
+    <java.version>17</java.version>
+
+    <!-- Dependency version -->
+    <jt400.version>21.0.4</jt400.version>
+    <mapstruct.binding.version>0.2.0</mapstruct.binding.version>
+    <org.mapstruct.version>1.6.2</org.mapstruct.version>
+    <swagger.version>2.2.28</swagger.version>
+    <springdoc.version>2.8.5</springdoc.version>
+
+    <!-- Plugin version -->
+    <checkstyle.plugin.version>3.3.1</checkstyle.plugin.version>
+    <spotless.plugin.version>3.4.0</spotless.plugin.version>
+    <!-- Must match the openapi-generator version used for the initial
+         generation - regenerated files are byte-identical only on the same engine version. -->
+    <openapi.generator.version>7.23.0</openapi.generator.version>
+  </properties>
+
+  <dependencies>
+    <!-- Spring Boot Starters -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-security</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!-- Database -->
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>net.sf.jt400</groupId>
+      <artifactId>jt400</artifactId>
+      <version>${jt400.version}</version>
+    </dependency>
+
+    <!-- Lombok -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+    </dependency>
+
+    <!-- MapStruct -->
+    <dependency>
+      <groupId>org.mapstruct</groupId>
+      <artifactId>mapstruct</artifactId>
+      <version>${org.mapstruct.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.mapstruct</groupId>
+      <artifactId>mapstruct-processor</artifactId>
+      <version>${org.mapstruct.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok-mapstruct-binding</artifactId>
+      <version>${mapstruct.binding.version}</version>
+    </dependency>
+
+    <!-- Validation -->
+    <dependency>
+      <groupId>org.hibernate.validator</groupId>
+      <artifactId>hibernate-validator</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>jakarta.validation</groupId>
+      <artifactId>jakarta.validation-api</artifactId>
+    </dependency>
+
+    <!-- Commons -->
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+    </dependency>
+
+    <!-- Swagger -->
+    <dependency>
+      <groupId>io.swagger.core.v3</groupId>
+      <artifactId>swagger-annotations</artifactId>
+      <version>${swagger.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.swagger.core.v3</groupId>
+      <artifactId>swagger-models</artifactId>
+      <version>${swagger.version}</version>
+    </dependency>
+
+    <!-- Swagger UI (runtime-scans the contract-generated controllers into one live API explorer) -->
+    <dependency>
+      <groupId>org.springdoc</groupId>
+      <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+      <version>${springdoc.version}</version>
+    </dependency>
+
+    <!-- Spring Retry -->
+    <dependency>
+      <groupId>org.springframework.retry</groupId>
+      <artifactId>spring-retry</artifactId>
+    </dependency>
+
+    <!-- Test -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <repositories>
+    <repository>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
+      <id>spring-snapshots</id>
+      <name>Spring Snapshots</name>
+      <url>https://repo.spring.io/snapshot</url>
+    </repository>
+  </repositories>
+
+  <pluginRepositories>
+    <pluginRepository>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
+      <id>spring-snapshots</id>
+      <name>Spring Snapshots</name>
+      <url>https://repo.spring.io/snapshot</url>
+    </pluginRepository>
+  </pluginRepositories>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <excludes>
+            <exclude>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+            </exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <compilerArgs>
+            <arg>-parameters</arg>
+          </compilerArgs>
+          <annotationProcessorPaths>
+            <path>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+            </path>
+            <path>
+              <groupId>org.mapstruct</groupId>
+              <artifactId>mapstruct-processor</artifactId>
+              <version>${org.mapstruct.version}</version>
+            </path>
+            <path>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok-mapstruct-binding</artifactId>
+              <version>${mapstruct.binding.version}</version>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <version>${checkstyle.plugin.version}</version>
+        <configuration>
+          <configLocation>checkstyle.xml</configLocation>
+          <!-- Lets checkstyle.xml reference its companion import-control.xml next to it. -->
+          <propertyExpansion>config_loc=${project.basedir}</propertyExpansion>
+          <consoleOutput>true</consoleOutput>
+          <failsOnError>true</failsOnError>
+          <violationSeverity>error</violationSeverity>
+        </configuration>
+        <executions>
+          <execution>
+            <id>checkstyle-validation</id>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <phase>validate</phase>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+        <version>${spotless.plugin.version}</version>
+        <configuration>
+          <lineEndings>UNIX</lineEndings>
+          <java>
+            <includes>
+              <include>src/main/java/**/*.java</include>
+              <include>src/test/java/**/*.java</include>
+            </includes>
+            <!-- Never reformat contract-generated code: it is the generator's verbatim output
+                 and must stay byte-identical so regeneration (contract-regen profile) produces
+                 no spurious diffs. -->
+            <excludes>
+              <exclude>src/main/java/**/dto/**</exclude>
+              <exclude>src/main/java/**/controller/**</exclude>
+              <!-- The generated <Tag>Service interfaces share the service packages with the
+                   hand-written *ServiceImpl classes, which stay formatted. -->
+              <exclude>src/main/java/**/service/**/*Service.java</exclude>
+              <exclude>src/test/java/**/controller/**</exclude>
+            </excludes>
+            <toggleOffOn/>
+            <palantirJavaFormat/>
+            <removeUnusedImports/>
+            <importOrder>
+              <wildcardsLast>false</wildcardsLast>
+              <order>\#,java,jakarta,javax,org,com</order>
+              <semanticSort>true</semanticSort>
+            </importOrder>
+          </java>
+          <pom>
+            <includes>
+              <include>pom.xml</include>
+            </includes>
+            <sortPom/>
+          </pom>
+        </configuration>
+        <executions>
+          <execution>
+            <id>spotless-apply</id>
+            <goals>
+              <goal>apply</goal>
+            </goals>
+            <phase>compile</phase>
+          </execution>
+          <execution>
+            <id>spotless-check</id>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <phase>verify</phase>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <!--
+      Contract-first regeneration: re-emits the DTOs, the {Tag}Controller classes, the {Tag}Service
+      business interfaces, the generated controller tests and the frontend TypeScript artifacts of
+      ONE program from its OpenAPI contract. Never edit those generated files by hand - change
+      docs/programs/<PGM>/api/openapi.yaml and regenerate instead.
+
+      Invocation: mvn validate -P contract-regen -Dpgm=<PGM> -DnamePart=<namePart>
+
+      Spec validation runs as part of generation; contract errors are printed to the console -
+      fix the yaml and re-run. Everything runs at validate - generated files are the generator's
+      verbatim output (byte-identical to the server's initial emission on the same engine
+      version), and no compilation or other build steps run (parallel program generations must
+      not be disturbed).
+    -->
+    <profile>
+      <id>contract-regen</id>
+      <properties>
+        <!-- Regeneration must not fail on unrelated checkstyle findings. -->
+        <checkstyle.skip>true</checkstyle.skip>
+        <!-- Base package as a source path, for the per-program output folders of the
+             user-defined templates (tools/openapi-generator/spring-templates.yaml). -->
+        <contract.regen.package.path>com/freschesolutions/w1_quiz</contract.regen.package.path>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-resources-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>regen-template-mapping</id>
+                <goals>
+                  <goal>copy-resources</goal>
+                </goals>
+                <phase>validate</phase>
+                <configuration>
+                  <!-- The generator does not interpolate its configuration file, and the output
+                       folders of the user-defined templates depend on the program (-DnamePart):
+                       filter the mapping first, then point the generator at the filtered copy.
+                       Declared before the generator plugin so it runs first within validate. -->
+                  <outputDirectory>${project.build.directory}/contract-regen</outputDirectory>
+                  <resources>
+                    <resource>
+                      <directory>${project.basedir}/../tools/openapi-generator</directory>
+                      <includes>
+                        <include>spring-templates.yaml</include>
+                      </includes>
+                      <filtering>true</filtering>
+                    </resource>
+                  </resources>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.openapitools</groupId>
+            <artifactId>openapi-generator-maven-plugin</artifactId>
+            <version>${openapi.generator.version}</version>
+            <executions>
+              <execution>
+                <id>regen-backend</id>
+                <goals>
+                  <goal>generate</goal>
+                </goals>
+                <phase>validate</phase>
+                <configuration>
+                  <!-- Mirrors the server-side JavaContractEmitter configuration exactly: the
+                       generator options, the additional properties and the three user-defined
+                       templates ({Tag}Service.java in the service package, {Tag}Controller.java in
+                       the controller package, {Tag}ControllerTest.java in the test tree), declared
+                       in spring-templates.yaml. Do NOT add an <apiNameSuffix> element: an empty
+                       value is ignored there and a set value overrides the yaml's empty suffix. -->
+                  <inputSpec>${project.basedir}/../docs/programs/${pgm}/api/openapi.yaml</inputSpec>
+                  <generatorName>spring</generatorName>
+                  <output>${project.basedir}</output>
+                  <modelPackage>com.freschesolutions.w1_quiz.dto.${namePart}</modelPackage>
+                  <apiPackage>com.freschesolutions.w1_quiz.controller.${namePart}</apiPackage>
+                  <cleanupOutput>false</cleanupOutput>
+                  <configurationFile>${project.build.directory}/contract-regen/spring-templates.yaml</configurationFile>
+                  <templateDirectory>${project.basedir}/../tools/openapi-templates/spring-tests</templateDirectory>
+                  <configOptions>
+                    <useSpringBoot3>true</useSpringBoot3>
+                    <useJakartaEe>true</useJakartaEe>
+                    <interfaceOnly>true</interfaceOnly>
+                    <delegatePattern>false</delegatePattern>
+                    <skipDefaultInterface>true</skipDefaultInterface>
+                    <useResponseEntity>false</useResponseEntity>
+                    <openApiNullable>false</openApiNullable>
+                    <useBeanValidation>true</useBeanValidation>
+                    <documentationProvider>none</documentationProvider>
+                    <annotationLibrary>none</annotationLibrary>
+                    <hideGenerationTimestamp>true</hideGenerationTimestamp>
+                    <useTags>true</useTags>
+                    <additionalModelTypeAnnotations>@lombok.Data</additionalModelTypeAnnotations>
+                  </configOptions>
+                  <additionalProperties>
+                    <!-- Package of the generated {Tag}Service interfaces (the LLM-written
+                         *ServiceImpl classes live in the same package). -->
+                    <additionalProperty>servicePackage=com.freschesolutions.w1_quiz.service.${namePart}</additionalProperty>
+                  </additionalProperties>
+                  <!-- Shared framework schemas (docs/api/common-components.yaml) are never emitted per
+                       program: they map onto the skeleton's exception.dto classes, which the global
+                       exception handler returns. Mirrors JavaContractEmitter. -->
+                  <schemaMappings>ValidationErrorResponse=ValidationErrorResponseDto,ValidationErrorDto=ValidationErrorDto,ErrorMessageDto=ErrorMessageDto</schemaMappings>
+                  <importMappings>ValidationErrorResponseDto=com.freschesolutions.w1_quiz.exception.dto.ValidationErrorResponseDto,ValidationErrorDto=com.freschesolutions.w1_quiz.exception.dto.ValidationErrorDto,ErrorMessageDto=com.freschesolutions.w1_quiz.exception.dto.ErrorMessageDto</importMappings>
+                  <!-- The generator writes into the project root, so these switches are
+                       load-bearing: models and controllers/interfaces only. The plugin turns
+                       supporting files, tests and docs on by default - a supporting-file run would
+                       write the generator's own pom.xml, application class and ApiUtil over the
+                       workspace. -->
+                  <generateSupportingFiles>false</generateSupportingFiles>
+                  <generateApiTests>false</generateApiTests>
+                  <generateModelTests>false</generateModelTests>
+                  <generateApiDocumentation>false</generateApiDocumentation>
+                  <generateModelDocumentation>false</generateModelDocumentation>
+                  <globalProperties>
+                    <models/>
+                    <apis/>
+                  </globalProperties>
+                </configuration>
+              </execution>
+              <execution>
+                <id>regen-frontend</id>
+                <goals>
+                  <goal>generate</goal>
+                </goals>
+                <phase>validate</phase>
+                <configuration>
+                  <!-- Mirrors the server-side FrontendContractEmitter exactly: one typescript-axios
+                       run writing in place into frontend/src - the model interfaces and their barrel
+                       into types/${namePart}/ (modelPackage), the <tag>-api.ts clients into
+                       api/${namePart}/ (apiPackage). No copy or rename afterwards. -->
+                  <inputSpec>${project.basedir}/../docs/programs/${pgm}/api/openapi.yaml</inputSpec>
+                  <generatorName>typescript-axios</generatorName>
+                  <output>${project.basedir}/../frontend/src</output>
+                  <modelPackage>types.${namePart}</modelPackage>
+                  <apiPackage>api.${namePart}</apiPackage>
+                  <!-- The output is the live frontend source tree: never wipe it. -->
+                  <cleanupOutput>false</cleanupOutput>
+                  <!-- The barrel (modelIndex.mustache) re-exports the shared error types from
+                       frontend/src/types/common; the shared schemas themselves are not emitted. -->
+                  <templateDirectory>${project.basedir}/../tools/openapi-templates/typescript-axios</templateDirectory>
+                  <schemaMappings>ValidationErrorResponse=ValidationErrorResponseDto,ValidationErrorDto=ValidationErrorDto,ErrorMessageDto=ErrorMessageDto</schemaMappings>
+                  <additionalProperties>
+                    <additionalProperty>withSeparateModelsAndApi=true</additionalProperty>
+                    <additionalProperty>typesImportPath=../../types/${namePart}</additionalProperty>
+                  </additionalProperties>
+                  <!-- Models and apis only, plus the barrel: supportingFiles=index.ts re-enables the
+                       types/${namePart}/index.ts barrel. The generator's root index.ts shares that
+                       supporting-file name and is dropped by the committed
+                       frontend/src/.openapi-generator-ignore instead (the plugin's
+                       ignoreFileOverride does not suppress it). -->
+                  <globalProperties>
+                    <models/>
+                    <apis/>
+                    <modelDocs>false</modelDocs>
+                    <apiDocs>false</apiDocs>
+                    <supportingFiles>index.ts</supportingFiles>
+                  </globalProperties>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

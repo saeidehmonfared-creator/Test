@@ -1,0 +1,66 @@
+{
+  "instructionMessage": "Type A, B, C or D for each question.",
+  "scoreDisplay": "",
+  "questions": [
+    {
+      "questionNumber": 1,
+      "lineOptionTags": " ABCD ",
+      "displayLines": [
+        { "lineIndex": 1, "lineTag": " ", "text": "What is the capital of France?" },
+        { "lineIndex": 2, "lineTag": "A", "text": "A. Berlin" },
+        { "lineIndex": 3, "lineTag": "B", "text": "B. Paris" },
+        { "lineIndex": 4, "lineTag": "C", "text": "C. Madrid" },
+        { "lineIndex": 5, "lineTag": "D", "text": "D. Rome" },
+        { "lineIndex": 6, "lineTag": " ", "text": "" }
+      ]
+    },
+    {
+      "questionNumber": 2,
+      "lineOptionTags": " ABCD ",
+      "displayLines": [
+        { "lineIndex": 1, "lineTag": " ", "text": "Which planet is closest to the Sun?" },
+        { "lineIndex": 2, "lineTag": "A", "text": "A. Venus" },
+        { "lineIndex": 3, "lineTag": "B", "text": "B. Earth" },
+        { "lineIndex": 4, "lineTag": "C", "text": "C. Mercury" },
+        { "lineIndex": 5, "lineTag": "D", "text": "D. Mars" },
+        { "lineIndex": 6, "lineTag": " ", "text": "" }
+      ]
+    },
+    {
+      "questionNumber": 3,
+      "lineOptionTags": " ABCD ",
+      "displayLines": [
+        { "lineIndex": 1, "lineTag": " ", "text": "What is 7 multiplied by 8?" },
+        { "lineIndex": 2, "lineTag": "A", "text": "A. 54" },
+        { "lineIndex": 3, "lineTag": "B", "text": "B. 56" },
+        { "lineIndex": 4, "lineTag": "C", "text": "C. 64" },
+        { "lineIndex": 5, "lineTag": "D", "text": "D. 48" },
+        { "lineIndex": 6, "lineTag": " ", "text": "" }
+      ]
+    },
+    {
+      "questionNumber": 4,
+      "lineOptionTags": " ABCD ",
+      "displayLines": [
+        { "lineIndex": 1, "lineTag": " ", "text": "Who wrote Romeo and Juliet?" },
+        { "lineIndex": 2, "lineTag": "A", "text": "A. Charles Dickens" },
+        { "lineIndex": 3, "lineTag": "B", "text": "B. Mark Twain" },
+        { "lineIndex": 4, "lineTag": "C", "text": "C. William Shakespeare" },
+        { "lineIndex": 5, "lineTag": "D", "text": "D. Jane Austen" },
+        { "lineIndex": 6, "lineTag": " ", "text": "" }
+      ]
+    },
+    {
+      "questionNumber": 5,
+      "lineOptionTags": " ABCD ",
+      "displayLines": [
+        { "lineIndex": 1, "lineTag": " ", "text": "What is the chemical symbol for water?" },
+        { "lineIndex": 2, "lineTag": "A", "text": "A. O2" },
+        { "lineIndex": 3, "lineTag": "B", "text": "B. CO2" },
+        { "lineIndex": 4, "lineTag": "C", "text": "C. H2O" },
+        { "lineIndex": 5, "lineTag": "D", "text": "D. NaCl" },
+        { "lineIndex": 6, "lineTag": " ", "text": "" }
+      ]
+    }
+  ]
+}

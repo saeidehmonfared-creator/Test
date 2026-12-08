@@ -1,0 +1,13 @@
+api/quizscore/quiz-score-api.ts
+types/quizscore/index.ts
+types/quizscore/quiz-score-answer-entry-dto.ts
+types/quizscore/quiz-score-answer-option.ts
+types/quizscore/quiz-score-answer-validation-error-dto.ts
+types/quizscore/quiz-score-check-answers-request-dto.ts
+types/quizscore/quiz-score-check-answers-result-dto.ts
+types/quizscore/quiz-score-display-line-dto.ts
+types/quizscore/quiz-score-dto.ts
+types/quizscore/quiz-score-paged-list-dto.ts
+types/quizscore/quiz-score-question-dto.ts
+types/quizscore/quiz-score-question-result-dto.ts
+types/quizscore/quiz-score-round-dto.ts

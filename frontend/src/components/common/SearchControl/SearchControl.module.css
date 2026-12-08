@@ -1,0 +1,11 @@
+.search_control {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+  margin-bottom: 12px;
+  width: 100%;
+}
+
+.search_control > *:first-child {
+  flex: 1;
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!DOCTYPE import-control PUBLIC
+        "-//Checkstyle//DTD ImportControl Configuration 1.4//EN"
+        "https://checkstyle.org/dtds/import_control_1_4.dtd">
+
+<!-- Everything is allowed, except web-framework types in the service layer: a service class that
+     imports org.springframework.http.* or org.springframework.web.* (ResponseEntity, HttpStatus,
+     request annotations, exceptions) mixes HTTP plumbing into business logic. Status codes come
+     from the contract-generated controllers and the GlobalExceptionHandler. -->
+<import-control pkg="com.freschesolutions.w1_quiz" strategyOnMismatch="allowed">
+    <subpackage name="service" strategyOnMismatch="allowed">
+        <disallow pkg="org.springframework.http"/>
+        <disallow pkg="org.springframework.web"/>
+    </subpackage>
+</import-control>

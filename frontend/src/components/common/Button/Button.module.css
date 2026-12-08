@@ -1,0 +1,140 @@
+@import "tailwindcss" reference;
+
+/* Base button styles */
+.btn_base {
+    @apply box-border inline-flex items-center justify-center gap-2;
+    @apply px-3 py-1.5 border-none rounded-md;
+    @apply text-sm font-medium cursor-pointer leading-[1.3125rem];
+    @apply transition-all duration-200 outline-none whitespace-nowrap;
+}
+
+.btn_base:disabled {
+    @apply opacity-50 cursor-not-allowed;
+}
+
+/* Icon-only button layout */
+.btn_icon_only {
+    @apply p-1.5 min-w-8 min-h-8;
+}
+
+/* Button variants - Full (default) */
+.btn_full {
+    @apply border border-transparent;
+}
+
+.btn_full:not(:disabled):hover {
+    @apply brightness-[0.9]
+}
+
+.btn_full:not(:disabled):active {
+    @apply brightness-[0.85]
+}
+
+/* Button variants - Outlined */
+.btn_outlined {
+    @apply bg-transparent border border-solid border-current;
+    @apply shadow-md;
+}
+
+.btn_outlined:not(:disabled):hover {
+    @apply bg-black/5;
+}
+
+.btn_outlined:not(:disabled):active {
+    @apply bg-black/10;
+}
+
+/* Button variants - Text */
+.btn_text {
+    @apply bg-transparent border-none;
+}
+
+.btn_text:hover {
+    @apply backdrop-brightness-[0.95];
+}
+
+.btn_text:not(:disabled):hover {
+    @apply bg-black/5;
+}
+
+.btn_text:not(:disabled):active {
+    @apply bg-black/10;
+}
+
+/* Action colors - Regular (full variant) */
+.btn_full.btn_action_regular {
+    @apply bg-blue-600 text-white;
+}
+
+.btn_outlined.btn_action_regular,
+.btn_text.btn_action_regular {
+    @apply text-blue-600;
+}
+
+/* Action colors - Delete (full variant) */
+.btn_full.btn_action_delete {
+    @apply bg-red-600 text-white;
+}
+
+.btn_outlined.btn_action_delete,
+.btn_text.btn_action_delete {
+    @apply text-red-600;
+}
+
+/* Action colors - Success (full variant) */
+.btn_full.btn_action_success {
+    @apply bg-green-600 text-white;
+}
+
+.btn_outlined.btn_action_success,
+.btn_text.btn_action_success {
+    @apply text-green-600;
+}
+
+/* Action colors - Warning (full variant) */
+.btn_full.btn_action_warning {
+    @apply bg-yellow-500 text-black;
+}
+
+.btn_outlined.btn_action_warning,
+.btn_text.btn_action_warning {
+    @apply text-yellow-600;
+}
+
+/* Action colors - Info (full variant) */
+.btn_full.btn_action_info {
+    @apply bg-cyan-600 text-white;
+}
+
+.btn_outlined.btn_action_info,
+.btn_text.btn_action_info {
+    @apply text-cyan-600;
+}
+
+/* Custom color overrides using CSS variables */
+/* TODO: CSS variables must remain as-is - No conversion needed */
+.btn_custom_colors {
+    background-color: var(--btn-bg-color) !important;
+    color: var(--btn-text-color) !important;
+}
+
+.btn_custom_colors.btn_outlined,
+.btn_custom_colors.btn_text {
+    background-color: transparent !important;
+    color: var(--btn-text-color) !important;
+    border-color: var(--btn-text-color);
+}
+
+/* Icon styling within button */
+.btn_base .btn_icon {
+    @apply w-5 h-5 flex-shrink-0;
+}
+
+/* Icon positioning */
+.btn_with_icon_left {
+    @apply flex-row pl-2.5;
+}
+
+.btn_with_icon_right {
+    @apply flex-row-reverse pr-2.5;
+}

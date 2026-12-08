@@ -1,0 +1,21 @@
+@import "tailwindcss" reference;
+
+.menu_page {
+    @apply flex flex-col gap-6;
+}
+
+.header {
+    @apply flex justify-between items-center;
+}
+
+.menu_title {
+    @apply text-2xl font-bold;
+}
+
+.menu_container {
+    @apply bg-white rounded-lg shadow-sm p-6;
+}
+
+.menu_grid {
+    @apply grid gap-4;
+}

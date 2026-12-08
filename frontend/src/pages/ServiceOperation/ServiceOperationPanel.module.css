@@ -1,0 +1,229 @@
+@import "tailwindcss" reference;
+
+/* Main container */
+.panel_container {
+  @apply flex flex-col gap-6;
+}
+
+/* Header section */
+.panel_header {
+  @apply flex justify-between items-start;
+}
+
+.header_content {
+  @apply flex flex-col;
+}
+
+.panel_title {
+  @apply text-2xl font-bold;
+}
+
+/* TODO: CSS variable - Must remain as-is */
+.panel_subtitle {
+  color: var(--text-secondary);
+  @apply mt-1;
+}
+
+/* Service Methods section */
+/* TODO: CSS variable - Must remain as-is */
+.methods_section {
+  background-color: var(--surface);
+  @apply rounded-lg shadow-sm p-6;
+}
+
+.methods_title {
+  @apply text-lg font-semibold mb-4;
+}
+
+.methods_list {
+  @apply flex flex-col gap-3;
+}
+
+.method_item {
+  @apply flex flex-col gap-1;
+}
+
+/* TODO: CSS variable - Must remain as-is */
+.method_description {
+  @apply text-sm ml-4;
+  color: var(--text-secondary);
+}
+
+/* Execution Summary */
+.execution_summary {
+  @apply rounded-lg p-4 border;
+}
+
+.execution_summary_success {
+  @apply bg-green-50 border-green-200;
+}
+
+.execution_summary_error {
+  @apply bg-red-50 border-red-200;
+}
+
+.summary_content {
+  @apply flex items-start justify-between gap-4 flex-wrap;
+}
+
+.summary_left {
+  @apply flex items-start gap-3;
+}
+
+.summary_icon {
+  @apply mt-1 w-6 h-6 flex-shrink-0;
+}
+
+.summary_icon_success {
+  @apply text-green-600;
+}
+
+.summary_icon_error {
+  @apply text-red-600;
+}
+
+.summary_details {
+  @apply flex flex-col;
+}
+
+.summary_title {
+  @apply font-semibold;
+}
+
+.summary_title_success {
+  @apply text-green-800;
+}
+
+.summary_title_error {
+  @apply text-red-800;
+}
+
+/* TODO: CSS variable - Must remain as-is */
+.summary_metadata {
+  @apply text-sm mt-1 flex gap-2 items-center;
+  color: var(--text-secondary);
+}
+
+.action_buttons {
+  @apply flex gap-2 flex-wrap;
+}
+
+/* Error Section */
+.error_section {
+  @apply bg-red-50 border border-red-200 rounded-lg p-4;
+}
+
+.error_title {
+  @apply text-red-800 font-semibold mb-2;
+}
+
+.error_message {
+  @apply text-red-600;
+}
+
+/* Result Section */
+/* TODO: CSS variable - Must remain as-is */
+.result_section {
+  background-color: var(--surface);
+  @apply rounded-lg shadow-sm;
+}
+
+/* TODO: CSS variable - Must remain as-is */
+.tabs_nav {
+  border-bottom: 1px solid var(--border-color);
+  @apply flex -mb-px;
+}
+
+.tab_button {
+  @apply px-6 py-3 border-b-2 border-transparent font-medium text-sm;
+  @apply transition-all duration-200 bg-transparent border-t-0 border-l-0 border-r-0 cursor-pointer;
+  /* TODO: CSS variable - Must remain as-is */
+  color: var(--text-secondary);
+}
+
+/* TODO: CSS variable - Must remain as-is */
+.tab_button:hover {
+  color: var(--text-primary);
+  border-bottom-color: var(--border-color);
+}
+
+/* TODO: CSS variable - Must remain as-is */
+.tab_button_active {
+  border-bottom-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.tabs_content {
+  @apply p-6;
+}
+
+/* Tab Content Views */
+.summary_view {
+  @apply flex flex-col gap-4;
+}
+
+/* TODO: CSS variable - Must remain as-is */
+.summary_view_title {
+  @apply font-semibold;
+  color: var(--text-primary);
+}
+
+.summary_grid {
+  @apply grid grid-cols-1 gap-4;
+}
+
+@media (min-width: 768px) {
+  .summary_grid {
+    @apply grid-cols-2;
+  }
+}
+
+/* TODO: CSS variable - Must remain as-is */
+.summary_card {
+  border: 1px solid var(--border-color);
+  @apply rounded-lg p-3;
+}
+
+/* TODO: CSS variable - Must remain as-is */
+.summary_label {
+  @apply text-sm font-medium;
+  color: var(--text-secondary);
+}
+
+/* TODO: CSS variable - Must remain as-is */
+.summary_value {
+  @apply mt-1 text-lg font-semibold break-words;
+  color: var(--text-primary);
+}
+
+/* TODO: CSS variable - Must remain as-is */
+.no_summary {
+  color: var(--text-secondary);
+}
+
+.detailed_view,
+.raw_view {
+  @apply flex flex-col;
+}
+
+/* TODO: CSS variable - Must remain as-is */
+.view_title {
+  @apply font-semibold mb-3;
+  color: var(--text-primary);
+}
+
+.code_block {
+  @apply p-4 rounded-md overflow-auto max-h-96 text-sm;
+  @apply font-mono;
+}
+
+/* TODO: CSS variable - Must remain as-is */
+.code_block_detailed {
+  @apply bg-gray-50;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.code_block_raw {
+  @apply bg-gray-900 text-emerald-400;
+}

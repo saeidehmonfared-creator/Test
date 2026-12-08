@@ -1,0 +1,29 @@
+# Test profile configuration for @DataJpaTest integration tests.
+#
+# Overrides the production IBM i AS400 connection properties so that JpaConfig's
+# @Value injections receive valid H2 values as a safety fallback. The primary
+# datasource override is provided by TestJpaConfig.testDataSource() (@Primary bean),
+# which replaces the AS400 datasource entirely in the test slice.
+#
+# Hibernate ddl-auto: create-drop causes Hibernate to generate the H2 schema from
+# entity annotations at test startup and drop it after tests complete. This validates
+# that all entity mappings, @EmbeddedId configurations, and @Convert annotations are
+# structurally correct.
+application:
+  datasource:
+    default-connection:
+      db-host: mem:testdb
+      driver-class-name: org.h2.Driver
+      extra-libs: PUBLIC
+      username: sa
+      password: ""
+  hibernate:
+    hbm2ddl:
+      auto: create-drop
+    show-sql: false
+    format-sql: false
+    # H2 must be detected from JDBC metadata, not declared as IBM i.
+    allow-jdbc-metadata-access: true
+    database-product-name: ""
+  library:
+    default-list: PUBLIC

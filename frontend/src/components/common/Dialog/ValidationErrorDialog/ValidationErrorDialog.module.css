@@ -1,0 +1,94 @@
+@import "tailwindcss" reference;
+
+/* Validation Error Dialog Styles */
+.validation_error_dialog_alert {
+    @apply p-4 rounded-lg mb-6 border;
+}
+
+.validation_error_dialog_severity_warning {
+    @apply bg-amber-100 border-amber-400;
+}
+
+.validation_error_dialog_alert_title {
+    @apply font-semibold mb-2 text-sm uppercase tracking-wide;
+}
+
+.validation_error_dialog_alert_title_warning {
+    @apply text-amber-800;
+}
+
+.validation_error_dialog_alert_message {
+    @apply text-sm;
+}
+
+.validation_error_dialog_alert_message_warning {
+    @apply text-amber-900;
+}
+
+/* Paper container for validation errors list */
+.validation_error_dialog_paper {
+    @apply bg-gray-50 border border-gray-200 rounded-lg p-4 mb-4;
+}
+
+.validation_error_dialog_paper_title {
+    @apply font-semibold text-sm text-gray-700 mb-3 uppercase tracking-wide;
+}
+
+/* Validation errors list */
+.validation_error_list {
+    @apply flex flex-col gap-3;
+}
+
+.validation_error_item {
+    @apply flex flex-col gap-1 p-3 bg-white border border-gray-200 rounded-md transition-colors;
+}
+
+.validation_error_item:hover {
+    @apply border-amber-400;
+}
+
+.validation_error_field {
+    @apply font-semibold text-sm text-gray-900 font-mono;
+}
+
+.validation_error_message {
+    @apply text-sm text-red-600 leading-relaxed;
+}
+
+/* Request information section */
+.validation_error_dialog_info_section {
+    @apply bg-gray-50 border border-gray-200 rounded-lg p-4;
+}
+
+.validation_error_dialog_info_list {
+    @apply flex flex-col gap-2;
+}
+
+.validation_error_dialog_info_item {
+    @apply flex items-center gap-2 text-sm text-gray-500;
+}
+
+.validation_error_dialog_info_icon {
+    @apply w-4 h-4 shrink-0;
+}
+
+.validation_error_dialog_info_text {
+    @apply text-gray-700;
+}
+
+.validation_error_dialog_info_path {
+    @apply font-mono text-[0.8125rem];
+}
+
+.validation_error_dialog_chip {
+    @apply inline-block px-2 py-0.5 rounded font-semibold text-xs;
+}
+
+.validation_error_dialog_chip_method {
+    @apply bg-blue-100 text-blue-800;
+}
+
+/* Error count badge */
+.error_count_badge {
+    @apply inline-flex items-center justify-center min-w-[1.5rem] h-6 px-2 bg-red-600 text-white rounded-full text-xs font-bold ml-2;
+}

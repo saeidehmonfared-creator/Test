@@ -1,0 +1,35 @@
+@import "tailwindcss" reference;
+
+/* Responsive field grid: 1 column on mobile, 2 at sm (640px), 3 at lg (1024px).
+   Follows the same @media + @apply convention as index.css (with its own breakpoints). */
+.form_grid {
+  @apply grid grid-cols-1 gap-4;
+}
+
+@media (min-width: 640px) {
+  .form_grid {
+    @apply grid-cols-2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .form_grid {
+    @apply grid-cols-3;
+  }
+}
+
+.form_sections {
+  @apply flex flex-col gap-3;
+}
+
+.form_section {
+  @apply p-3 border border-gray-200 rounded-xl bg-gray-50;
+}
+
+.section_title {
+  @apply text-base font-semibold text-gray-700 mb-1;
+}
+
+.section_description {
+  @apply text-sm text-gray-500 mb-4;
+}

@@ -1,0 +1,84 @@
+@import "tailwindcss" reference;
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.dialog_backdrop {
+    @apply fixed inset-0 bg-gray-600/50;
+    animation: fadeIn 0.2s ease-out;
+    @apply backdrop-saturate-50;
+}
+
+.dialog_container {
+    @apply fixed inset-0 flex items-center justify-center p-4;
+}
+
+.dialog_panel {
+    @apply w-full bg-white rounded-[18px] shadow-xl p-3;
+    @apply flex flex-col max-w-[500px] max-h-[90vh] overflow-auto;
+    animation: scaleIn 0.4s cubic-bezier(.1, .6, .2, 1);
+}
+
+/* Size variants - common across all dialog types */
+.size_sm {
+    @apply max-w-md;
+}
+
+.size_md {
+    @apply max-w-lg;
+}
+
+.size_lg {
+    @apply max-w-2xl;
+}
+
+.size_xl {
+    @apply max-w-4xl;
+}
+
+.dialog_header {
+    @apply flex justify-between items-center pb-3 m-0;
+}
+
+.dialog_header_title {
+    @apply flex items-center gap-3;
+}
+
+.dialog_header_icon {
+    @apply w-6 h-6;
+}
+
+.dialog_header_title_text {
+    @apply text-lg leading-7 font-medium;
+}
+
+.dialog_header_actions {
+    @apply flex items-center gap-2;
+}
+
+.dialog_content {
+    @apply flex flex-col gap-4 flex-1 overflow-auto;
+}
+
+.dialog_footer {
+    @apply flex justify-end gap-3;
+}

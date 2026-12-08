@@ -1,0 +1,10 @@
+{
+  "validationErrors": [
+    {
+      "questionNumber": 1,
+      "errorMessage": "Question 1: type A, B, C or D."
+    }
+  ],
+  "firstInvalidQuestionNumber": 1,
+  "instructionMessage": "Question 1: type A, B, C or D."
+}

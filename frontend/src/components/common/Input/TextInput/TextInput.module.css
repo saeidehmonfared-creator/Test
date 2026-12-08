@@ -1,0 +1,42 @@
+@import "tailwindcss" reference;
+
+.text_input_container {
+    @apply relative flex items-center;
+}
+
+.text_input_icon {
+    @apply absolute left-2.5 flex items-center pointer-events-none text-gray-500;
+}
+
+.text_input_icon svg {
+    @apply w-5 h-5;
+}
+
+.text_input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md;
+}
+
+.text_input_with_icon {
+    @apply !pl-10;
+}
+
+.text_input_error {
+    @apply border-red-500;
+}
+
+.text_input:focus {
+    @apply outline-none border-blue-500;
+    @apply ring-[3px] ring-blue-500/10;
+}
+
+.text_input_with_button {
+    @apply flex-1 min-w-0;
+}
+
+.text_input_container_with_button {
+    @apply gap-1.5;
+}
+
+.text_input_button_wrapper {
+    @apply flex-shrink-0;
+}

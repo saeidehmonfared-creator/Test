@@ -1,0 +1,140 @@
+/* Container styles */
+.container {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.container_centered {
+	justify-content: center;
+	min-height: 200px;
+	padding: 2rem;
+}
+
+.container_overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(255, 255, 255, 0.9);
+	z-index: 9999;
+	justify-content: center;
+	padding: 2rem;
+}
+
+/* Base spinner styles */
+.spinner {
+	display: inline-block;
+	position: relative;
+}
+
+.spinner_svg {
+	animation: rotate 2s linear infinite;
+	transform-origin: center center;
+}
+
+.spinner_circle {
+	stroke-linecap: round;
+	stroke-dasharray: 1, 150;
+	stroke-dashoffset: 0;
+	animation: dash 1.5s ease-in-out infinite;
+}
+
+/* Size variants */
+.spinner_small {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+.spinner_small .spinner_circle {
+	stroke-width: 5;
+}
+
+.spinner_medium {
+	width: 2rem;
+	height: 2rem;
+}
+
+.spinner_medium .spinner_circle {
+	stroke-width: 4;
+}
+
+.spinner_large {
+	width: 3rem;
+	height: 3rem;
+}
+
+.spinner_large .spinner_circle {
+	stroke-width: 3.5;
+}
+
+.spinner_xlarge {
+	width: 4rem;
+	height: 4rem;
+}
+
+.spinner_xlarge .spinner_circle {
+	stroke-width: 3;
+}
+
+/* Color variants */
+.spinner_primary .spinner_circle {
+	stroke: var(--primary-color, #46b58f);
+}
+
+.spinner_secondary .spinner_circle {
+	stroke: var(--secondary-color, #c4c9d0);
+}
+
+.spinner_white .spinner_circle {
+	stroke: #ffffff;
+}
+
+.spinner_inherit .spinner_circle {
+	stroke: currentColor;
+}
+
+/* Text below spinner */
+.spinner_text {
+	margin: 0;
+	font-size: 0.875rem;
+	color: #4b5563;
+	text-align: center;
+}
+
+/* Screen reader only text */
+.sr_only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border-width: 0;
+}
+
+/* Animations */
+@keyframes rotate {
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes dash {
+	0% {
+		stroke-dasharray: 1, 150;
+		stroke-dashoffset: 0;
+	}
+	50% {
+		stroke-dasharray: 90, 150;
+		stroke-dashoffset: -35;
+	}
+	100% {
+		stroke-dasharray: 90, 150;
+		stroke-dashoffset: -124;
+	}
+}
